@@ -5,8 +5,8 @@ RPG de acción 3D en tercera persona ambientado en la mitología griega, cross-p
 ## Estructura del Monorepo
 
 - `docs/` — Decisiones de arquitectura ([ADR-001](docs/ADR-001-architecture-decisions.md)), contratos JSON Schema (`docs/schemas/`) y catálogos oficiales (`docs/data/`: 6 héroes, 12 dioses, progresión Nv. 1–50, 24 habilidades, 18 ramas de talentos, inventario, bestiario/jefes Acto I, 12 finales v1.0, árboles Moiras y localización ES/EN/PT).
-- `server/` — Backend API REST + Socket.io (Node.js + TypeScript + Express + PostgreSQL 16 + Redis 7): Auth JWT/GDPR, Sync Offline-First (`409 Conflict` + merge aditivo), Catálogos, Progresión/Combate RPG y API del Moiras Engine (`/api/v1/moiras`).
-- `client/` — Arquitectura modular C# para Unity 6 (URP, 3D tercera persona): `Core` (Dominio, `EventBus`, `LocalizationTable`), `MoirasEngine` (paridad 1:1 con TS), `Combat` (progresión, daño, combos, esquiva con *i-frames*, 4 habilidades, fases de boss, *lock-on* 3D), `Persistence` (cifrado AES-256-CBC + HMAC-SHA256 + cola offline) y `Networking` (auto-refresh JWT + resolución de conflictos `409`).
+- `server/` — Backend API REST + Socket.io (Node.js + TypeScript + Express + PostgreSQL 16 + Redis 7): Auth JWT/GDPR, Sync Offline-First (`409 Conflict` + merge aditivo), Catálogos, Progresión/Combate RPG, Moiras Engine (`/api/v1/moiras`), Lobbies/Matchmaking Co-op 2P + handover NGO (`/api/v1/coop`) y Guerra de Facciones Olímpicas (`/api/v1/factions`).
+- `client/` — Arquitectura modular C# para Unity 6 (URP, 3D tercera persona): `Core` (Dominio, `EventBus`, `LocalizationTable`), `MoirasEngine` (paridad 1:1 con TS), `Combat` (progresión, daño, combos, esquiva con *i-frames*, 4 habilidades, fases de boss, *lock-on* 3D), `Persistence` (cifrado AES-256-CBC + HMAC-SHA256 + cola offline) y `Networking` (auto-refresh JWT, resolución `409` y módulo `Coop/` para salas 2P, replicación NGO `< 150 ms`, resurrección aliada y facciones).
 - `tools/` — Validador CLI de esquemas JSON, integridad referencial de catálogos, localización trilingüe y alcanzabilidad BFS de grafos Moiras.
 
 ## Inicio rápido

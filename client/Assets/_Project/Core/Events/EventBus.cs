@@ -28,6 +28,29 @@ namespace OlympusReborn.Core.Events
         public string? ReachedEndingId { get; init; }
     }
 
+    public readonly struct CoopLobbyUpdatedEvent : IGameEvent
+    {
+        public string LobbyCode { get; init; }
+        public string Status { get; init; }
+        public int MemberCount { get; init; }
+    }
+
+    public readonly struct CoopNgoSessionReadyEvent : IGameEvent
+    {
+        public string LobbyCode { get; init; }
+        public string? RelayJoinCode { get; init; }
+        public string? HostEndpoint { get; init; }
+        public int TickRateHz { get; init; }
+        public float BossHpMultiplier { get; init; }
+    }
+
+    public readonly struct FactionStandingsUpdatedEvent : IGameEvent
+    {
+        public string SeasonCode { get; init; }
+        public string? LeadingGodId { get; init; }
+        public int TotalGlobalPoints { get; init; }
+    }
+
     /// <summary>
     /// Bus de eventos tipado para desacoplar UI Toolkit, Combate, Moiras Engine y Sincronización.
     /// </summary>

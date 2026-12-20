@@ -20,7 +20,8 @@ function loadJson(filePath) {
 for (const schemaFile of [
   'moiras-tree.schema.json',
   'save-sync.schema.json',
-  'progression-combat.schema.json'
+  'progression-combat.schema.json',
+  'coop-factions.schema.json'
 ]) {
   loadJson(join(schemasDir, schemaFile));
 }

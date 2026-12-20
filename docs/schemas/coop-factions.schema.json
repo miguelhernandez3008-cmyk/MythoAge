@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olympusreborn.local/schemas/coop-factions.schema.json",
+  "title": "Olympus Reborn Co-op 2P Lobbies, NGO Handover & Faction War Schema",
+  "description": "Contratos compartidos de salas cooperativas 2P, sesión UDP Unity Netcode (NGO) y Guerra de Facciones Olímpicas (ADR-001 §3).",
+  "type": "object",
+  "$defs": {
+    "HeroId": {
+      "type": "string",
+      "enum": ["heracles", "aquiles", "perseo", "teseo", "odiseo", "jason"]
+    },
+    "GodId": {
+      "type": "string",
+      "enum": [
+        "zeus", "hera", "poseidon", "demeter", "atenea", "apolo",
+        "artemisa", "ares", "afrodita", "hefesto", "hermes", "dioniso"
+      ]
+    },
+    "NgoTransportSession": {
+      "type": "object",
+      "required": [
+        "protocol",
+        "relayJoinCode",
+        "hostEndpoint",
+        "tickRateHz",
+        "maxTargetRttMs",
+        "bossHpMultiplier"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "protocol": { "const": "udp_ngo" },
+        "relayJoinCode": { "type": ["string", "null"] },
+        "hostEndpoint": { "type": ["string", "null"] },
+        "tickRateHz": { "type": "integer", "const": 60 },
+        "maxTargetRttMs": { "type": "integer", "maximum": 150 },
+        "bossHpMultiplier": { "type": "number", "minimum": 1.0 }
+      }
+    },
+    "CoopLobbyState": {
+      "type": "object",
+      "required": [
+        "lobbyCode",
+        "act",
+        "isPrivate",
+        "status",
+        "members",
+        "ngoSession",
+        "createdAt",
+        "updatedAt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lobbyCode": { "type": "string", "pattern": "^OLY-[A-Z0-9]{4}$" },
+        "act": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "isPrivate": { "type": "boolean" },
+        "status": {
+          "enum": ["waiting", "ready", "in_combat", "completed", "closed"]
+        },
+        "members": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["playerId", "displayName", "heroId", "level", "isHost", "isReady"],
+            "additionalProperties": false,
+            "properties": {
+              "playerId": { "type": "string" },
+              "displayName": { "type": "string" },
+              "heroId": { "$ref": "#/$defs/HeroId" },
+              "level": { "type": "integer", "minimum": 1, "maximum": 50 },
+              "isHost": { "type": "boolean" },
+              "isReady": { "type": "boolean" }
+            }
+          }
+        },
+        "ngoSession": {
+          "oneOf": [{ "$ref": "#/$defs/NgoTransportSession" }, { "type": "null" }]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "FactionStandingsSnapshot": {
+      "type": "object",
+      "required": ["season", "totalGlobalPoints", "standings"],
+      "additionalProperties": false,
+      "properties": {
+        "season": {
+          "type": "object",
+          "required": ["seasonId", "seasonCode", "title", "endsAt"],
+          "additionalProperties": false,
+          "properties": {
+            "seasonId": { "type": "string" },
+            "seasonCode": { "type": "string" },
+            "title": { "type": "string" },
+            "endsAt": { "type": "string", "format": "date-time" }
+          }
+        },
+        "totalGlobalPoints": { "type": "integer", "minimum": 0 },
+        "standings": {
+          "type": "array",
+          "minItems": 12,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "required": ["rank", "godId", "totalPoints", "sharePercent", "leadingBlessingActive"],
+            "additionalProperties": false,
+            "properties": {
+              "rank": { "type": "integer", "minimum": 1, "maximum": 12 },
+              "godId": { "$ref": "#/$defs/GodId" },
+              "totalPoints": { "type": "integer", "minimum": 0 },
+              "sharePercent": { "type": "number", "minimum": 0, "maximum": 100 },
+              "leadingBlessingActive": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
