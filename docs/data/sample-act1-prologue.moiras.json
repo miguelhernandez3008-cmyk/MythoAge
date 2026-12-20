@@ -1,0 +1,84 @@
+{
+  "version": "1.0.0",
+  "treeId": "act1_prologue_altar",
+  "act": 1,
+  "entryNodeId": "node_altar_arrival",
+  "nodes": [
+    {
+      "nodeId": "node_altar_arrival",
+      "type": "critical_decision",
+      "speakerKey": "npc.priestess_delphi",
+      "dialogueKey": "act1.prologue.altar_dilemma",
+      "options": [
+        {
+          "optionId": "opt_oath_athena",
+          "textKey": "act1.prologue.opt_oath_athena",
+          "nextNodeId": "node_athena_blessing",
+          "consequences": {
+            "setFlags": ["swore_wisdom_oath"],
+            "lockRoutes": ["route_blood_of_ares"],
+            "godReputationDelta": { "atenea": 15, "ares": -10 }
+          }
+        },
+        {
+          "optionId": "opt_oath_ares",
+          "textKey": "act1.prologue.opt_oath_ares",
+          "nextNodeId": "node_ares_blessing",
+          "consequences": {
+            "setFlags": ["swore_war_oath"],
+            "lockRoutes": ["route_council_of_athena"],
+            "godReputationDelta": { "ares": 15, "atenea": -10 }
+          }
+        },
+        {
+          "optionId": "opt_defy_gods",
+          "textKey": "act1.prologue.opt_defy_gods",
+          "nextNodeId": "node_mortal_path",
+          "consequences": {
+            "setFlags": ["defied_olympus_early"],
+            "godReputationDelta": { "zeus": -10, "hermes": 10 }
+          }
+        }
+      ]
+    },
+    {
+      "nodeId": "node_athena_blessing",
+      "type": "dialogue",
+      "speakerKey": "god.atenea",
+      "dialogueKey": "act1.prologue.athena_response",
+      "options": [
+        {
+          "optionId": "opt_continue_athena",
+          "textKey": "ui.continue",
+          "nextNodeId": null
+        }
+      ]
+    },
+    {
+      "nodeId": "node_ares_blessing",
+      "type": "dialogue",
+      "speakerKey": "god.ares",
+      "dialogueKey": "act1.prologue.ares_response",
+      "options": [
+        {
+          "optionId": "opt_continue_ares",
+          "textKey": "ui.continue",
+          "nextNodeId": null
+        }
+      ]
+    },
+    {
+      "nodeId": "node_mortal_path",
+      "type": "dialogue",
+      "speakerKey": "npc.priestess_delphi",
+      "dialogueKey": "act1.prologue.mortal_response",
+      "options": [
+        {
+          "optionId": "opt_continue_mortal",
+          "textKey": "ui.continue",
+          "nextNodeId": null
+        }
+      ]
+    }
+  ]
+}

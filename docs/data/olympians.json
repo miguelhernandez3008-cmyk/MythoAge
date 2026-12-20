@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "defaultReputation": 50,
+  "minReputation": 0,
+  "maxReputation": 100,
+  "olympians": [
+    { "godId": "zeus", "name": { "es": "Zeus", "en": "Zeus", "pt": "Zeus" }, "domain": "Cielo y Rayo", "rivals": ["poseidon"] },
+    { "godId": "hera", "name": { "es": "Hera", "en": "Hera", "pt": "Hera" }, "domain": "Soberanía y Juramentos", "rivals": ["afrodita"] },
+    { "godId": "poseidon", "name": { "es": "Poseidón", "en": "Poseidon", "pt": "Posídon" }, "domain": "Mares y Terremotos", "rivals": ["atenea", "zeus"] },
+    { "godId": "demeter", "name": { "es": "Deméter", "en": "Demeter", "pt": "Deméter" }, "domain": "Cosecha y Ciclos", "rivals": ["ares"] },
+    { "godId": "atenea", "name": { "es": "Atenea", "en": "Athena", "pt": "Atena" }, "domain": "Sabiduría y Estrategia", "rivals": ["ares", "poseidon"] },
+    { "godId": "apolo", "name": { "es": "Apolo", "en": "Apollo", "pt": "Apolo" }, "domain": "Profecía, Sol y Artes", "rivals": ["hermes"] },
+    { "godId": "artemisa", "name": { "es": "Artemisa", "en": "Artemis", "pt": "Ártemis" }, "domain": "Caza y Luna", "rivals": ["afrodita"] },
+    { "godId": "ares", "name": { "es": "Ares", "en": "Ares", "pt": "Ares" }, "domain": "Guerra y Furia", "rivals": ["atenea", "hefesto"] },
+    { "godId": "afrodita", "name": { "es": "Afrodita", "en": "Aphrodite", "pt": "Afrodite" }, "domain": "Deseo y Persuasión", "rivals": ["artemisa", "hera"] },
+    { "godId": "hefesto", "name": { "es": "Hefesto", "en": "Hephaestus", "pt": "Hefesto" }, "domain": "Forja y Fuego", "rivals": ["ares"] },
+    { "godId": "hermes", "name": { "es": "Hermes", "en": "Hermes", "pt": "Hermes" }, "domain": "Viajes, Astucia y Comercio", "rivals": ["apolo"] },
+    { "godId": "dioniso", "name": { "es": "Dioniso", "en": "Dionysus", "pt": "Dionísio" }, "domain": "Éxtasis y Locura", "rivals": ["hera"] }
+  ]
+}

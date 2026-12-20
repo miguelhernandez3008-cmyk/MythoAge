@@ -1,0 +1,71 @@
+{
+  "version": "1.0.0",
+  "heroes": [
+    {
+      "heroId": "heracles",
+      "displayName": { "es": "Heracles", "en": "Heracles", "pt": "Héracles" },
+      "epithet": { "es": "El Campeón de los Doce Trabajos", "en": "Champion of the Twelve Labors", "pt": "Campeão dos Doze Trabalhos" },
+      "originSummary": "Hijo de Zeus y Alcmena, famoso por su fuerza sobrehumana y por completar los doce trabajos imposibles.",
+      "archetype": "brawler_tank",
+      "patronGod": "zeus",
+      "baseStats": { "ATK": 16, "DEF": 15, "AGI": 9, "INT": 8, "DIV": 12 },
+      "skillBranches": ["fuerza_nemea", "ira_de_zeus", "resistencia_titanica"],
+      "abilities": ["golpe_de_nemea", "rugido_del_leon", "lanzamiento_titanico", "furia_de_los_trabajos"]
+    },
+    {
+      "heroId": "aquiles",
+      "displayName": { "es": "Aquiles", "en": "Achilles", "pt": "Aquiles" },
+      "epithet": { "es": "El Relámpago de Troya", "en": "Lightning of Troy", "pt": "Relâmpago de Troia" },
+      "originSummary": "El guerrero griego más grande de la guerra de Troya, invulnerable en todo su cuerpo excepto en su talón.",
+      "archetype": "duelist_vanguard",
+      "patronGod": "ares",
+      "baseStats": { "ATK": 17, "DEF": 12, "AGI": 16, "INT": 8, "DIV": 10 },
+      "skillBranches": ["lanza_mirmidona", "piel_del_estigia", "colera_inmortal"],
+      "abilities": ["estocada_relampago", "guardia_estigia", "salto_de_troya", "colera_de_aquiles"]
+    },
+    {
+      "heroId": "perseo",
+      "displayName": { "es": "Perseo", "en": "Perseus", "pt": "Perseu" },
+      "epithet": { "es": "El Cazador de la Gorgona", "en": "Slayer of the Gorgon", "pt": "Caçador da Górgona" },
+      "originSummary": "Hijo de Zeus y Dánae, conocido por decapitar a la gorgona Medusa y rescatar a Andrómeda del monstruo marino Ceto.",
+      "archetype": "agile_slayer",
+      "patronGod": "atenea",
+      "baseStats": { "ATK": 14, "DEF": 11, "AGI": 15, "INT": 11, "DIV": 12 },
+      "skillBranches": ["filo_de_harpe", "egida_espejada", "sandalias_aladas"],
+      "abilities": ["corte_de_harpe", "reflejo_de_egida", "impulso_alado", "mirada_de_medusa"]
+    },
+    {
+      "heroId": "teseo",
+      "displayName": { "es": "Teseo", "en": "Theseus", "pt": "Teseu" },
+      "epithet": { "es": "El Vencedor del Laberinto", "en": "Conqueror of the Labyrinth", "pt": "Vencedor do Labirinto" },
+      "originSummary": "Héroe fundador de Atenas, célebre por entrar al laberinto de Creta y derrotar al Minotauro.",
+      "archetype": "tactical_fighter",
+      "patronGod": "poseidon",
+      "baseStats": { "ATK": 13, "DEF": 14, "AGI": 12, "INT": 12, "DIV": 11 },
+      "skillBranches": ["espada_de_egeo", "hilo_de_ariadna", "voluntad_de_atenas"],
+      "abilities": ["embestida_del_laberinto", "trampa_de_hilo", "baluarte_atico", "juicio_del_minotauro"]
+    },
+    {
+      "heroId": "odiseo",
+      "displayName": { "es": "Odiseo", "en": "Odysseus", "pt": "Odisseu" },
+      "epithet": { "es": "El Astuto Rey de Ítaca", "en": "Cunning King of Ithaca", "pt": "Astuto Rei de Ítaca" },
+      "originSummary": "Rey de Ítaca, famoso por su astucia, por idear el caballo de Troya y por su largo viaje de regreso a casa narrado en la Odisea.",
+      "archetype": "ranged_strategist",
+      "patronGod": "atenea",
+      "baseStats": { "ATK": 12, "DEF": 10, "AGI": 14, "INT": 17, "DIV": 10 },
+      "skillBranches": ["arco_de_itaca", "estratagema_troyana", "navegante_indomable"],
+      "abilities": ["flecha_penetrante", "trampa_tactica", "finta_de_itaca", "lluvia_de_estratega"]
+    },
+    {
+      "heroId": "jason",
+      "displayName": { "es": "Jasón", "en": "Jason", "pt": "Jasão" },
+      "epithet": { "es": "Líder de los Argonautas", "en": "Leader of the Argonauts", "pt": "Líder dos Argonautas" },
+      "originSummary": "Líder de los argonautas, quien emprendió una peligrosa expedición en busca del vellocino de oro.",
+      "archetype": "commander_hybrid",
+      "patronGod": "hera",
+      "baseStats": { "ATK": 13, "DEF": 12, "AGI": 12, "INT": 13, "DIV": 13 },
+      "skillBranches": ["estandarte_del_argo", "gracia_de_hera", "luz_del_vellocino"],
+      "abilities": ["tajo_del_capitan", "llamado_argonauta", "aura_del_vellocino", "bendicion_de_hera"]
+    }
+  ]
+}

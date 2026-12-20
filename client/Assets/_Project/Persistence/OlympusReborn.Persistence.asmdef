@@ -1,0 +1,17 @@
+{
+  "name": "OlympusReborn.Persistence",
+  "rootNamespace": "OlympusReborn.Persistence",
+  "references": [
+    "OlympusReborn.Core",
+    "OlympusReborn.MoirasEngine"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

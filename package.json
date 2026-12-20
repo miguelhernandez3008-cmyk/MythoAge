@@ -1,0 +1,23 @@
+{
+  "name": "olympus-reborn",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Olympus Reborn (MythoAge) — Cross-platform Greek Mythology Action RPG Monorepo",
+  "workspaces": [
+    "server",
+    "tools"
+  ],
+  "scripts": {
+    "infra:up": "docker compose up -d postgres redis",
+    "infra:up:all": "docker compose --profile tools up -d",
+    "infra:down": "docker compose down",
+    "dev:server": "npm --workspace=server run dev",
+    "build": "npm --workspace=server run build",
+    "test": "npm --workspace=server run test && npm --workspace=tools run validate",
+    "validate:schemas": "npm --workspace=tools run validate",
+    "typecheck": "npm --workspace=server run typecheck"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

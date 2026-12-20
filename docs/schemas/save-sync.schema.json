@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olympusreborn.local/schemas/save-sync.schema.json",
+  "title": "Olympus Reborn Save & Sync Payload",
+  "description": "Contrato de guardado offline-first y sincronización cloud con versionado lógico + merge aditivo (RF-020, RF-021, RF-023).",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "saveId",
+    "revision",
+    "deviceId",
+    "platform",
+    "hero",
+    "moirasState",
+    "inventory",
+    "entitlements"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "saveId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Versión lógica monotónica incrementada en cada escritura confirmada."
+    },
+    "baseRevision": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Última revisión conocida del servidor desde la que se editó offline."
+    },
+    "serverUpdatedAt": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "deviceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "platform": {
+      "enum": ["android", "ios", "pc"]
+    },
+    "hero": {
+      "type": "object",
+      "required": ["heroId", "level", "xp", "act", "stats", "unlockedSkills"],
+      "additionalProperties": false,
+      "properties": {
+        "heroId": {
+          "enum": ["heracles", "aquiles", "perseo", "teseo", "odiseo", "jason"]
+        },
+        "level": { "type": "integer", "minimum": 1, "maximum": 50 },
+        "xp": { "type": "integer", "minimum": 0 },
+        "act": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "stats": {
+          "type": "object",
+          "required": ["ATK", "DEF", "AGI", "INT", "DIV"],
+          "additionalProperties": false,
+          "properties": {
+            "ATK": { "type": "integer", "minimum": 1 },
+            "DEF": { "type": "integer", "minimum": 1 },
+            "AGI": { "type": "integer", "minimum": 1 },
+            "INT": { "type": "integer", "minimum": 1 },
+            "DIV": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "unlockedSkills": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "moirasState": {
+      "type": "object",
+      "required": ["currentNodeId", "flags", "lockedRoutes", "godReputation", "decisionHistory"],
+      "additionalProperties": false,
+      "properties": {
+        "currentNodeId": { "type": "string" },
+        "flags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "lockedRoutes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "deadAllies": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "godReputation": {
+          "type": "object",
+          "required": [
+            "zeus", "hera", "poseidon", "demeter", "atenea", "apolo",
+            "artemisa", "ares", "afrodita", "hefesto", "hermes", "dioniso"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "zeus": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "hera": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "poseidon": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "demeter": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "atenea": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "apolo": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "artemisa": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "ares": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "afrodita": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "hefesto": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "hermes": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "dioniso": { "type": "integer", "minimum": 0, "maximum": 100 }
+          }
+        },
+        "decisionHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["nodeId", "optionId", "sequence"],
+            "additionalProperties": false,
+            "properties": {
+              "nodeId": { "type": "string" },
+              "optionId": { "type": "string" },
+              "sequence": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "inventory": {
+      "type": "object",
+      "required": ["maxSlots", "items"],
+      "additionalProperties": false,
+      "properties": {
+        "maxSlots": { "type": "integer", "minimum": 1, "maximum": 60 },
+        "items": {
+          "type": "array",
+          "maxItems": 60,
+          "items": {
+            "type": "object",
+            "required": ["itemId", "rarity", "quantity"],
+            "additionalProperties": false,
+            "properties": {
+              "itemId": { "type": "string" },
+              "rarity": { "enum": ["comun", "raro", "epico", "legendario", "divino"] },
+              "quantity": { "type": "integer", "minimum": 1 },
+              "equipped": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "entitlements": {
+      "type": "object",
+      "description": "Entidades sujetas a merge aditivo (nunca se pierden al sincronizar).",
+      "required": ["unlockedDlcs", "discoveredEndings", "achievements"],
+      "additionalProperties": false,
+      "properties": {
+        "unlockedDlcs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "discoveredEndings": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "achievements": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}
