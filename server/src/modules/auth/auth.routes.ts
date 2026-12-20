@@ -1,6 +1,8 @@
 import { Router } from 'express';
 import { z } from 'zod';
+import { env } from '../../config/env.js';
 import { requireAuth, type AuthenticatedRequest } from './auth.middleware.js';
+import { createAuthRateLimiter, type AuthRateLimitOptions } from './auth.ratelimit.js';
 import { AuthError, type AuthService } from './auth.service.js';
 
 const registerSchema = z.object({
@@ -19,10 +21,19 @@ const refreshSchema = z.object({
   refreshToken: z.string().min(1)
 });
 
-export function createAuthRouter(authService: AuthService): Router {
+export function createAuthRouter(
+  authService: AuthService,
+  rateLimitOptions?: AuthRateLimitOptions
+): Router {
   const router = Router();
+  const limiter = createAuthRateLimiter(
+    rateLimitOptions ?? {
+      windowMs: env.authRateLimitWindowMs,
+      maxRequests: env.authRateLimitMax
+    }
+  );
 
-  router.post('/register', async (req, res) => {
+  router.post('/register', limiter, async (req, res) => {
     const parsed = registerSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({ error: 'Datos de registro inválidos', details: parsed.error.flatten() });
@@ -40,7 +51,7 @@ export function createAuthRouter(authService: AuthService): Router {
     }
   });
 
-  router.post('/login', async (req, res) => {
+  router.post('/login', limiter, async (req, res) => {
     const parsed = loginSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({ error: 'Datos de acceso inválidos', details: parsed.error.flatten() });

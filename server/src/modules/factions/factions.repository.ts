@@ -23,6 +23,11 @@ export interface RedisSortedSetLike {
   connect(): Promise<unknown>;
   zIncrBy(key: string, increment: number, member: string): Promise<number>;
   zScore(key: string, member: string): Promise<number | null>;
+  zRangeWithScores?(
+    key: string,
+    min: number,
+    max: number
+  ): Promise<Array<{ value: string; score: number }>>;
 }
 
 export interface IFactionWarRepository {
@@ -254,7 +259,27 @@ export class PostgresRedisFactionWarRepository implements IFactionWarRepository 
   async getGodTotals(): Promise<Record<GodId, number>> {
     const season = await this.getActiveSeason();
     const totals = Object.fromEntries(GOD_IDS.map((g) => [g, 0])) as Record<GodId, number>;
+    const key = this.redisKey(season.seasonCode);
 
+    // 1. Intentar lectura rápida desde Sorted Set de Redis
+    if (this.redis?.zRangeWithScores) {
+      try {
+        if (!this.redis.isOpen) await this.redis.connect();
+        const cached = await this.redis.zRangeWithScores(key, 0, -1);
+        if (cached.length > 0) {
+          for (const entry of cached) {
+            if ((GOD_IDS as readonly string[]).includes(entry.value)) {
+              totals[entry.value as GodId] = Number(entry.score);
+            }
+          }
+          return totals;
+        }
+      } catch {
+        // Fallback transparente a PostgreSQL si Redis no está disponible
+      }
+    }
+
+    // 2. Fallback a PostgreSQL y calentamiento opcional de caché Redis
     const res = await this.pool.query<{ god_id: GodId; total: string }>(
       `SELECT god_id, COALESCE(SUM(points), 0)::text AS total
        FROM faction_contributions

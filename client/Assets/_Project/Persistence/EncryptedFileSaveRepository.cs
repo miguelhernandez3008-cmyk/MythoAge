@@ -25,6 +25,8 @@ namespace OlympusReborn.Persistence
         private readonly JsonSerializerOptions _jsonOptions = new()
         {
             PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+            PropertyNameCaseInsensitive = true,
+            IncludeFields = true,
             WriteIndented = false
         };
 

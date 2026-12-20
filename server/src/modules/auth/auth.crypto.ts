@@ -52,6 +52,16 @@ export function verifyJwt(token: string, secret: string): JwtPayload | null {
   const parts = token.split('.');
   if (parts.length !== 3) return null;
   const [header, body, sig] = parts;
+  if (!header || !body || !sig) return null;
+
+  try {
+    const parsedHeader = JSON.parse(base64UrlDecode(header)) as { alg?: unknown; typ?: unknown };
+    if (parsedHeader.alg !== 'HS256' || parsedHeader.typ !== 'JWT') {
+      return null;
+    }
+  } catch {
+    return null;
+  }
 
   const expectedSig = createHmac('sha256', secret).update(`${header}.${body}`).digest('base64url');
   const sigBuf = Buffer.from(sig);

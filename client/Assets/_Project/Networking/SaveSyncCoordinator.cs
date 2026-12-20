@@ -8,6 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using OlympusReborn.Core.Domain;
 using OlympusReborn.Core.Events;
+using OlympusReborn.MoirasEngine.Models;
 using OlympusReborn.Persistence;
 
 namespace OlympusReborn.Networking
@@ -198,9 +199,7 @@ namespace OlympusReborn.Networking
                 MergeServerEntitlementsIntoSnapshot(local, entElem);
             }
 
-            local.Level = serverSave.GetProperty("heroState").GetProperty("level").GetInt32();
-            local.Xp = serverSave.GetProperty("heroState").GetProperty("xp").GetInt32();
-            local.Act = serverSave.GetProperty("heroState").GetProperty("act").GetInt32();
+            ApplyServerSaveSnapshot(local, serverSave);
             await _repository.SaveLocalAsync(local, cancellationToken).ConfigureAwait(false);
             await _repository.MarkSyncedAsync(saveId, serverRev, serverTime, cancellationToken).ConfigureAwait(false);
             _queue.AcknowledgeSynced(saveId);
@@ -246,6 +245,129 @@ namespace OlympusReborn.Networking
                     var val = item.GetString();
                     if (!string.IsNullOrEmpty(val)) snapshot.Entitlements.Achievements.Add(val);
                 }
+            }
+        }
+
+        private static void ApplyServerSaveSnapshot(SaveSlotSnapshot local, JsonElement serverSave)
+        {
+            if (serverSave.TryGetProperty("hero", out var heroElem))
+            {
+                if (heroElem.TryGetProperty("heroId", out var hid) &&
+                    Enum.TryParse<HeroId>(hid.GetString(), ignoreCase: true, out var parsedHero))
+                {
+                    local.HeroId = parsedHero;
+                }
+
+                local.Level = heroElem.GetProperty("level").GetInt32();
+                local.Xp = heroElem.GetProperty("xp").GetInt32();
+                local.Act = heroElem.GetProperty("act").GetInt32();
+
+                if (heroElem.TryGetProperty("stats", out var statsElem))
+                {
+                    local.Stats = new HeroStats
+                    {
+                        ATK = statsElem.GetProperty("ATK").GetInt32(),
+                        DEF = statsElem.GetProperty("DEF").GetInt32(),
+                        AGI = statsElem.GetProperty("AGI").GetInt32(),
+                        INT = statsElem.GetProperty("INT").GetInt32(),
+                        DIV = statsElem.GetProperty("DIV").GetInt32()
+                    };
+                }
+
+                if (heroElem.TryGetProperty("unlockedSkills", out var skillsElem))
+                {
+                    local.UnlockedSkills.Clear();
+                    foreach (var sk in skillsElem.EnumerateArray())
+                    {
+                        var val = sk.GetString();
+                        if (!string.IsNullOrEmpty(val)) local.UnlockedSkills.Add(val);
+                    }
+                }
+            }
+
+            if (serverSave.TryGetProperty("moirasState", out var moirasElem))
+            {
+                var nextMoiras = new MoirasState
+                {
+                    CurrentNodeId = moirasElem.GetProperty("currentNodeId").GetString() ?? string.Empty
+                };
+
+                if (moirasElem.TryGetProperty("flags", out var flags))
+                {
+                    foreach (var f in flags.EnumerateArray())
+                    {
+                        var val = f.GetString();
+                        if (!string.IsNullOrEmpty(val)) nextMoiras.Flags.Add(val);
+                    }
+                }
+
+                if (moirasElem.TryGetProperty("lockedRoutes", out var locks))
+                {
+                    foreach (var r in locks.EnumerateArray())
+                    {
+                        var val = r.GetString();
+                        if (!string.IsNullOrEmpty(val)) nextMoiras.LockedRoutes.Add(val);
+                    }
+                }
+
+                if (moirasElem.TryGetProperty("deadAllies", out var dead))
+                {
+                    foreach (var a in dead.EnumerateArray())
+                    {
+                        var val = a.GetString();
+                        if (!string.IsNullOrEmpty(val)) nextMoiras.DeadAllies.Add(val);
+                    }
+                }
+
+                if (moirasElem.TryGetProperty("godReputation", out var repElem) && repElem.ValueKind == JsonValueKind.Object)
+                {
+                    foreach (var prop in repElem.EnumerateObject())
+                    {
+                        if (Enum.TryParse<GodId>(prop.Name, ignoreCase: true, out var godId))
+                        {
+                            nextMoiras.GodReputation[godId] = prop.Value.GetInt32();
+                        }
+                    }
+                }
+
+                if (moirasElem.TryGetProperty("decisionHistory", out var histElem))
+                {
+                    foreach (var rec in histElem.EnumerateArray())
+                    {
+                        nextMoiras.DecisionHistory.Add(new DecisionRecord
+                        {
+                            NodeId = rec.GetProperty("nodeId").GetString() ?? string.Empty,
+                            OptionId = rec.GetProperty("optionId").GetString() ?? string.Empty,
+                            Sequence = rec.GetProperty("sequence").GetInt32()
+                        });
+                    }
+                }
+
+                local.MoirasState = nextMoiras;
+            }
+
+            if (serverSave.TryGetProperty("inventory", out var invElem))
+            {
+                var nextInv = new InventorySnapshot
+                {
+                    MaxSlots = invElem.TryGetProperty("maxSlots", out var ms) ? ms.GetInt32() : 60
+                };
+
+                if (invElem.TryGetProperty("items", out var itemsElem))
+                {
+                    foreach (var item in itemsElem.EnumerateArray())
+                    {
+                        nextInv.Items.Add(new InventoryItemEntry
+                        {
+                            ItemId = item.GetProperty("itemId").GetString() ?? string.Empty,
+                            Rarity = item.GetProperty("rarity").GetString() ?? "comun",
+                            Quantity = item.GetProperty("quantity").GetInt32(),
+                            Equipped = item.TryGetProperty("equipped", out var eq) && eq.GetBoolean()
+                        });
+                    }
+                }
+
+                local.Inventory = nextInv;
             }
         }
 

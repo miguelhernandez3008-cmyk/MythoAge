@@ -1,7 +1,9 @@
 import cors from 'cors';
-import express from 'express';
+import express, { type NextFunction, type Request, type Response } from 'express';
 import helmet from 'helmet';
 import { checkInfraHealth, pgPool, redisClient, type InfraHealth } from './config/db.js';
+import { env } from './config/env.js';
+import type { AuthRateLimitOptions } from './modules/auth/auth.ratelimit.js';
 import {
   PostgresPlayerRepository,
   type IPlayerRepository
@@ -9,6 +11,10 @@ import {
 import { createAuthRouter } from './modules/auth/auth.routes.js';
 import { AuthService } from './modules/auth/auth.service.js';
 import { catalogRouter } from './modules/catalog/catalog.routes.js';
+import {
+  PostgresCoopSessionRepository,
+  type ICoopSessionRepository
+} from './modules/coop/coop.repository.js';
 import { createCoopRouter } from './modules/coop/coop.routes.js';
 import { CoopService } from './modules/coop/coop.service.js';
 import {
@@ -31,7 +37,9 @@ export interface AppOptions {
   playerRepository?: IPlayerRepository;
   saveSyncRepository?: ISaveSyncRepository;
   factionWarRepository?: IFactionWarRepository;
+  coopSessionRepository?: ICoopSessionRepository;
   coopService?: CoopService;
+  authRateLimit?: AuthRateLimitOptions;
 }
 
 export interface OlympusRuntimeServices {
@@ -51,12 +59,16 @@ export function createApp(options: AppOptions = {}) {
   const factionRepo =
     options.factionWarRepository ??
     new PostgresRedisFactionWarRepository(pgPool, redisClient);
+  const coopSessionRepo =
+    options.coopSessionRepository ??
+    (options.playerRepository ? undefined : new PostgresCoopSessionRepository(pgPool));
 
   const authService = new AuthService(playerRepo);
   const syncService = new SaveSyncService(saveSyncRepo);
   const moirasService = new MoirasService();
   const factionService = new FactionWarService(factionRepo);
-  const coopService = options.coopService ?? new CoopService();
+  const coopService =
+    options.coopService ?? new CoopService({ sessionRepository: coopSessionRepo });
 
   app.locals.services = {
     playerRepository: playerRepo,
@@ -68,7 +80,7 @@ export function createApp(options: AppOptions = {}) {
   } satisfies OlympusRuntimeServices;
 
   app.use(helmet());
-  app.use(cors());
+  app.use(cors({ origin: env.corsOrigins }));
   app.use(express.json({ limit: '1mb' }));
 
   app.get('/health', async (_req, res) => {
@@ -83,11 +95,32 @@ export function createApp(options: AppOptions = {}) {
   });
 
   app.use('/api/v1/catalog', catalogRouter);
-  app.use('/api/v1/auth', createAuthRouter(authService));
+  app.use('/api/v1/auth', createAuthRouter(authService, options.authRateLimit));
   app.use('/api/v1/sync', createSyncRouter(syncService));
   app.use('/api/v1/moiras', createMoirasRouter(moirasService));
   app.use('/api/v1/factions', createFactionsRouter(factionService));
   app.use('/api/v1/coop', createCoopRouter(coopService, playerRepo));
+
+  // Middleware global de manejo de errores JSON (Express 5)
+  app.use(
+    (
+      err: Error & { status?: number; statusCode?: number },
+      _req: Request,
+      res: Response,
+      _next: NextFunction
+    ) => {
+      if (err instanceof SyntaxError && 'body' in err) {
+        res.status(400).json({ error: 'JSON malformado en el cuerpo de la petición.' });
+        return;
+      }
+
+      const rawStatus = err.statusCode ?? err.status ?? 500;
+      const status = rawStatus >= 400 && rawStatus < 600 ? rawStatus : 500;
+      res.status(status).json({
+        error: status === 500 ? 'Error interno del servidor.' : err.message
+      });
+    }
+  );
 
   return app;
 }

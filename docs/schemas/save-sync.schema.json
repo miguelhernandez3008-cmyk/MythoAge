@@ -46,6 +46,10 @@
     "platform": {
       "enum": ["android", "ios", "pc"]
     },
+    "resolution": {
+      "enum": ["keep_client"],
+      "description": "Opcional en payloads POST /push: fuerza sobrescritura explícita tras un 409 Conflict preservando merge aditivo de entitlements."
+    },
     "hero": {
       "type": "object",
       "required": ["heroId", "level", "xp", "act", "stats", "unlockedSkills"],

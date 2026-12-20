@@ -1,5 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import type { HeroId } from '../moiras/moiras.types.js';
+import type { ICoopSessionRepository } from './coop.repository.js';
 import type {
   CoopLobbyMember,
   CoopLobbyState,
@@ -12,6 +13,7 @@ export const MATCHMAKING_LEVEL_TOLERANCE = 8;
 export const COOP_BOSS_HP_MULTIPLIER = 1.65;
 export const NGO_TICK_RATE_HZ = 60;
 export const NGO_MAX_RTT_MS = 150;
+export const DEFAULT_CLOSED_LOBBY_TTL_MS = 15 * 60 * 1000; // 15 minutos
 
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
@@ -24,13 +26,26 @@ export class CoopError extends Error {
   }
 }
 
+export interface CoopServiceOptions {
+  sessionRepository?: ICoopSessionRepository;
+  closedLobbyTtlMs?: number;
+}
+
 export class CoopService {
   private readonly lobbies = new Map<string, CoopLobbyState>();
+  private readonly closedAtTimestamps = new Map<string, number>();
   private readonly playerLobbyIndex = new Map<string, string>();
   private readonly matchmakingQueue = new Map<string, MatchmakingTicket>();
+  private readonly sessionRepo?: ICoopSessionRepository;
+  private readonly closedLobbyTtlMs: number;
 
   private lobbyListeners: Array<(lobby: CoopLobbyState) => void> = [];
   private matchListeners: Array<(lobby: CoopLobbyState, playerIds: [string, string]) => void> = [];
+
+  constructor(options: CoopServiceOptions = {}) {
+    this.sessionRepo = options.sessionRepository;
+    this.closedLobbyTtlMs = options.closedLobbyTtlMs ?? DEFAULT_CLOSED_LOBBY_TTL_MS;
+  }
 
   onLobbyUpdated(listener: (lobby: CoopLobbyState) => void): void {
     this.lobbyListeners.push(listener);
@@ -40,8 +55,34 @@ export class CoopService {
     this.matchListeners.push(listener);
   }
 
+  public pruneExpiredClosedLobbies(nowMs = Date.now()): number {
+    let pruned = 0;
+    for (const [code, closedAt] of this.closedAtTimestamps.entries()) {
+      if (nowMs - closedAt >= this.closedLobbyTtlMs) {
+        this.closedAtTimestamps.delete(code);
+        this.lobbies.delete(code);
+        pruned += 1;
+      }
+    }
+    return pruned;
+  }
+
+  public getTrackedLobbyCount(): number {
+    return this.lobbies.size;
+  }
+
   private emitLobbyUpdate(lobby: CoopLobbyState): void {
+    if (lobby.status === 'completed' || lobby.status === 'closed') {
+      this.closedAtTimestamps.set(lobby.lobbyCode, Date.now());
+    }
+    this.pruneExpiredClosedLobbies();
+
     const snapshot = this.cloneLobby(lobby);
+    if (this.sessionRepo) {
+      void this.sessionRepo.saveSessionSnapshot(snapshot).catch(() => {
+        // Evita interrumpir flujo en memoria si la auditoría SQL falla transitoriamente
+      });
+    }
     for (const listener of this.lobbyListeners) {
       listener(snapshot);
     }
@@ -69,6 +110,7 @@ export class CoopService {
   }
 
   getLobby(lobbyCode: string): CoopLobbyState {
+    this.pruneExpiredClosedLobbies();
     const normalized = lobbyCode.trim().toUpperCase();
     const lobby = this.lobbies.get(normalized);
     if (!lobby) {

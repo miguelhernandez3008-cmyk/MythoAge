@@ -83,6 +83,12 @@ export class AuthService {
     if (!player || !verifyPassword(input.password, player.passwordHash)) {
       throw new AuthError('Credenciales inválidas.', 401);
     }
+    if (player.deletionRequestedAt) {
+      throw new AuthError(
+        'La cuenta tiene una solicitud de eliminación GDPR activa y el acceso está bloqueado.',
+        403
+      );
+    }
     return this.issueTokens(player);
   }
 
@@ -94,6 +100,12 @@ export class AuthService {
     const player = await this.players.findById(payload.sub);
     if (!player) {
       throw new AuthError('Usuario no encontrado.', 401);
+    }
+    if (player.deletionRequestedAt) {
+      throw new AuthError(
+        'La cuenta tiene una solicitud de eliminación GDPR activa y no puede renovar sesión.',
+        403
+      );
     }
     const accessToken = signJwt(
       { sub: player.id, email: player.email, type: 'access' },

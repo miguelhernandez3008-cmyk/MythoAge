@@ -21,12 +21,16 @@ export interface OlympusSocketHubDeps {
 export function attachOlympusSocketHub(io: SocketIOServer, deps: OlympusSocketHubDeps): void {
   const { coopService, factionService, playerRepository } = deps;
 
-  // Propagar actualizaciones de salas co-op y sesión NGO a todos los miembros
+  // Propagar actualizaciones de salas co-op y sesión NGO a la sala y a los canales individuales
+  // (garantiza recepción incluso si el jugador se unió vía endpoint HTTP REST)
   coopService.onLobbyUpdated((lobby) => {
-    const room = `lobby:${lobby.lobbyCode}`;
-    io.to(room).emit('coop:lobby:updated', { lobby });
+    const targetRooms = [
+      `lobby:${lobby.lobbyCode}`,
+      ...lobby.members.map((m) => `player:${m.playerId}`)
+    ];
+    io.to(targetRooms).emit('coop:lobby:updated', { lobby });
     if (lobby.status === 'in_combat' && lobby.ngoSession) {
-      io.to(room).emit('coop:ngo:session_ready', {
+      io.to(targetRooms).emit('coop:ngo:session_ready', {
         lobbyCode: lobby.lobbyCode,
         ngoSession: lobby.ngoSession
       });
@@ -66,6 +70,10 @@ export function attachOlympusSocketHub(io: SocketIOServer, deps: OlympusSocketHu
     }
 
     const player = await playerRepository.findById(payload.sub);
+    if (player?.deletionRequestedAt) {
+      next(new Error('ACCOUNT_DELETION_PENDING'));
+      return;
+    }
     socket.data.auth = {
       playerId: payload.sub,
       email: payload.email,
@@ -184,6 +192,24 @@ export function attachOlympusSocketHub(io: SocketIOServer, deps: OlympusSocketHu
           socket.join(`lobby:${result.lobby.lobbyCode}`);
         }
         ack?.({ ok: true, ...result });
+      }
+    );
+
+    socket.on(
+      'coop:lobby:subscribe',
+      (payload: { lobbyCode: string }, ack?: (res: unknown) => void) => {
+        try {
+          const lobby = coopService.getLobby(payload.lobbyCode);
+          if (!lobby.members.some((m) => m.playerId === auth.playerId)) {
+            ack?.({ ok: false, statusCode: 403, error: 'No perteneces a esta sala co-op.' });
+            return;
+          }
+          socket.join(`lobby:${lobby.lobbyCode}`);
+          ack?.({ ok: true, lobby });
+        } catch (err) {
+          const code = err instanceof CoopError ? err.statusCode : 500;
+          ack?.({ ok: false, statusCode: code, error: (err as Error).message });
+        }
       }
     );
 

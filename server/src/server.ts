@@ -9,7 +9,7 @@ const services = app.locals.services as OlympusRuntimeServices;
 const httpServer = createServer(app);
 
 const io = new SocketIOServer(httpServer, {
-  cors: { origin: '*' }
+  cors: { origin: env.corsOrigins }
 });
 
 attachOlympusSocketHub(io, {
