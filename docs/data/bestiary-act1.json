@@ -1,0 +1,138 @@
+{
+  "version": "1.0.0",
+  "act": 1,
+  "enemies": [
+    {
+      "enemyId": "hoplita_corrupto",
+      "rank": "minion",
+      "name": { "es": "Hoplita Quebrantado", "en": "Shattered Hoplite", "pt": "Hoplita Corrompido" },
+      "level": 2,
+      "hp": 220,
+      "stats": { "ATK": 11, "DEF": 10, "AGI": 8, "INT": 5, "DIV": 2 },
+      "xpReward": 45,
+      "drops": [{ "itemId": "xiphos_bronce", "chance": 0.25 }]
+    },
+    {
+      "enemyId": "satiro_frenetico",
+      "rank": "minion",
+      "name": { "es": "Sátiro del Frenesí", "en": "Frenzied Satyr", "pt": "Sátiro Frenético" },
+      "level": 4,
+      "hp": 260,
+      "stats": { "ATK": 14, "DEF": 8, "AGI": 14, "INT": 7, "DIV": 5 },
+      "xpReward": 65,
+      "drops": [{ "itemId": "ambrosia_menor", "chance": 0.30 }]
+    },
+    {
+      "enemyId": "arpia_de_estinfalo",
+      "rank": "elite",
+      "name": { "es": "Arpía de Bronce", "en": "Bronze Harpy", "pt": "Harpia de Bronze" },
+      "level": 7,
+      "hp": 540,
+      "stats": { "ATK": 19, "DEF": 13, "AGI": 20, "INT": 10, "DIV": 8 },
+      "xpReward": 140,
+      "drops": [
+        { "itemId": "coraza_hoplita", "chance": 0.35 },
+        { "itemId": "talisman_oraculo_delfos", "chance": 0.15 }
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "bossId": "leon_de_nemea",
+      "name": { "es": "El León de Nemea", "en": "The Nemean Lion", "pt": "O Leão de Nemeia" },
+      "level": 10,
+      "hp": 2400,
+      "stats": { "ATK": 28, "DEF": 32, "AGI": 18, "INT": 9, "DIV": 16 },
+      "xpReward": 650,
+      "guaranteedDropItemId": "piel_leon_nemea",
+      "phases": [
+        {
+          "phaseNumber": 1,
+          "hpThresholdPercent": 100,
+          "attackMultiplier": 1.0,
+          "defenseMultiplier": 1.25,
+          "patterns": ["claw_combo", "pounce_slam"],
+          "arenaHazard": null
+        },
+        {
+          "phaseNumber": 2,
+          "hpThresholdPercent": 50,
+          "attackMultiplier": 1.35,
+          "defenseMultiplier": 0.95,
+          "patterns": ["claw_combo", "pounce_slam", "golden_roar_shockwave", "feral_frenzy"],
+          "arenaHazard": "falling_cave_pillars"
+        }
+      ]
+    },
+    {
+      "bossId": "minotauro_asterion",
+      "name": { "es": "Asterión, el Minotauro", "en": "Asterion, the Minotaur", "pt": "Astérion, o Minotauro" },
+      "level": 13,
+      "hp": 3100,
+      "stats": { "ATK": 34, "DEF": 27, "AGI": 16, "INT": 11, "DIV": 18 },
+      "xpReward": 880,
+      "guaranteedDropItemId": "talisman_oraculo_delfos",
+      "phases": [
+        {
+          "phaseNumber": 1,
+          "hpThresholdPercent": 100,
+          "attackMultiplier": 1.0,
+          "defenseMultiplier": 1.0,
+          "patterns": ["labrys_cleave", "bull_rush"],
+          "arenaHazard": null
+        },
+        {
+          "phaseNumber": 2,
+          "hpThresholdPercent": 60,
+          "attackMultiplier": 1.25,
+          "defenseMultiplier": 1.1,
+          "patterns": ["labrys_cleave", "bull_rush", "labyrinth_quake"],
+          "arenaHazard": "shifting_labyrinth_walls"
+        },
+        {
+          "phaseNumber": 3,
+          "hpThresholdPercent": 25,
+          "attackMultiplier": 1.55,
+          "defenseMultiplier": 0.85,
+          "patterns": ["unstoppable_charge", "labyrinth_quake", "poseidon_tremor"],
+          "arenaHazard": "abyssal_fissures"
+        }
+      ]
+    },
+    {
+      "bossId": "medusa_gorgona",
+      "name": { "es": "Medusa, Reina Gorgona", "en": "Medusa, Gorgon Queen", "pt": "Medusa, Rainha Górgona" },
+      "level": 15,
+      "hp": 3500,
+      "stats": { "ATK": 31, "DEF": 23, "AGI": 26, "INT": 24, "DIV": 28 },
+      "xpReward": 1150,
+      "guaranteedDropItemId": "egida_fragmento_divino",
+      "phases": [
+        {
+          "phaseNumber": 1,
+          "hpThresholdPercent": 100,
+          "attackMultiplier": 1.0,
+          "defenseMultiplier": 1.0,
+          "patterns": ["serpent_arrow_volley", "tail_sweep"],
+          "arenaHazard": null
+        },
+        {
+          "phaseNumber": 2,
+          "hpThresholdPercent": 55,
+          "attackMultiplier": 1.3,
+          "defenseMultiplier": 1.0,
+          "patterns": ["serpent_arrow_volley", "petrifying_gaze_cone", "venom_mist"],
+          "arenaHazard": "stone_statue_LOS_pillars"
+        },
+        {
+          "phaseNumber": 3,
+          "hpThresholdPercent": 20,
+          "attackMultiplier": 1.5,
+          "defenseMultiplier": 1.15,
+          "patterns": ["omnidirectional_stone_pulse", "cursed_blood_rain", "serpent_frenzy"],
+          "arenaHazard": "cursed_sanctuary_collapse"
+        }
+      ]
+    }
+  ]
+}

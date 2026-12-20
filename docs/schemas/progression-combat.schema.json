@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olympusreborn.local/schemas/progression-combat.schema.json",
+  "title": "Olympus Reborn RPG Progression, Items & Bestiary Schema",
+  "description": "Esquemas de progresión RPG (Nv. 1-50), habilidades, ramas de talentos, inventario y bestiario/jefes.",
+  "type": "object",
+  "$defs": {
+    "HeroId": {
+      "type": "string",
+      "enum": ["heracles", "aquiles", "perseo", "teseo", "odiseo", "jason"]
+    },
+    "Rarity": {
+      "type": "string",
+      "enum": ["comun", "raro", "epico", "legendario", "divino"]
+    },
+    "StatBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ATK": { "type": "number" },
+        "DEF": { "type": "number" },
+        "AGI": { "type": "number" },
+        "INT": { "type": "number" },
+        "DIV": { "type": "number" }
+      }
+    },
+    "Ability": {
+      "type": "object",
+      "required": [
+        "abilityId",
+        "heroId",
+        "slot",
+        "name",
+        "damageType",
+        "scalingStat",
+        "powerMultiplier",
+        "cooldownSeconds",
+        "divineCost"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "abilityId": { "type": "string", "minLength": 1 },
+        "heroId": { "$ref": "#/$defs/HeroId" },
+        "slot": { "enum": ["primary", "secondary", "mobility", "ultimate"] },
+        "name": {
+          "type": "object",
+          "required": ["es", "en", "pt"],
+          "properties": {
+            "es": { "type": "string" },
+            "en": { "type": "string" },
+            "pt": { "type": "string" }
+          }
+        },
+        "damageType": { "enum": ["physical", "divine", "hybrid", "utility"] },
+        "scalingStat": { "enum": ["ATK", "DEF", "AGI", "INT", "DIV"] },
+        "powerMultiplier": { "type": "number", "minimum": 0 },
+        "cooldownSeconds": { "type": "number", "minimum": 0.5 },
+        "divineCost": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "statusEffect": {
+          "type": ["string", "null"],
+          "enum": ["stun", "bleed", "petrify", "shield", "haste", "taunt", "mark", "inspire", null]
+        }
+      }
+    },
+    "SkillNode": {
+      "type": "object",
+      "required": ["skillId", "tier", "requiredLevel", "statBonuses"],
+      "additionalProperties": false,
+      "properties": {
+        "skillId": { "type": "string", "minLength": 1 },
+        "tier": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "requiredLevel": { "type": "integer", "minimum": 1, "maximum": 50 },
+        "statBonuses": { "$ref": "#/$defs/StatBlock" }
+      }
+    }
+  }
+}

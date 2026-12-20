@@ -1,0 +1,164 @@
+{
+  "version": "1.0.0",
+  "treeId": "act1_delphi_trials",
+  "act": 1,
+  "entryNodeId": "node_delphi_gates",
+  "nodes": [
+    {
+      "nodeId": "node_delphi_gates",
+      "type": "critical_decision",
+      "speakerKey": "npc.pythia_elder",
+      "dialogueKey": "act1.delphi.gates_under_siege",
+      "options": [
+        {
+          "optionId": "opt_defend_sanctum_shield",
+          "textKey": "act1.delphi.opt_defend_sanctum_shield",
+          "nextNodeId": "node_oracle_prophecy",
+          "consequences": {
+            "setFlags": ["protected_pythia_sanctum", "saved_delphi_vanguard"],
+            "godReputationDelta": { "apolo": 15, "atenea": 10, "ares": -5 }
+          }
+        },
+        {
+          "optionId": "opt_slaughter_invaders_fury",
+          "textKey": "act1.delphi.opt_slaughter_invaders_fury",
+          "nextNodeId": "node_oracle_prophecy",
+          "consequences": {
+            "setFlags": ["sacrificed_vanguard_for_glory", "claimed_nemean_blood_rite"],
+            "lockRoutes": ["route_council_of_athena"],
+            "allyPermadeath": ["ally_kyros_scout"],
+            "godReputationDelta": { "ares": 20, "apolo": -10, "demeter": -10 }
+          }
+        },
+        {
+          "optionId": "opt_ambush_flank_cunning",
+          "textKey": "act1.delphi.opt_ambush_flank_cunning",
+          "nextNodeId": "node_oracle_prophecy",
+          "consequences": {
+            "setFlags": ["outwitted_delphi_riddle", "saved_delphi_vanguard"],
+            "godReputationDelta": { "hermes": 15, "atenea": 10 }
+          }
+        },
+        {
+          "optionId": "opt_plunder_sacred_reliquary",
+          "textKey": "act1.delphi.opt_plunder_sacred_reliquary",
+          "nextNodeId": "node_hubris_judgment",
+          "consequences": {
+            "setFlags": ["betrayed_delphi_sanctuary"],
+            "lockRoutes": ["route_council_of_athena", "route_delphi_blessing"],
+            "allyPermadeath": ["ally_kyros_scout"],
+            "godReputationDelta": { "apolo": -35, "zeus": -25, "hera": -20 }
+          }
+        }
+      ]
+    },
+    {
+      "nodeId": "node_hubris_judgment",
+      "type": "oracle",
+      "speakerKey": "npc.moiras_chorus",
+      "dialogueKey": "act1.delphi.hubris_warning",
+      "options": [
+        {
+          "optionId": "opt_repent_return_relic",
+          "textKey": "act1.delphi.opt_repent_return_relic",
+          "nextNodeId": "node_oracle_prophecy",
+          "consequences": {
+            "clearFlags": ["betrayed_delphi_sanctuary"],
+            "setFlags": ["scarred_by_hubris"],
+            "godReputationDelta": { "apolo": 10, "hermes": -5 }
+          }
+        },
+        {
+          "optionId": "opt_consume_forbidden_ichor",
+          "textKey": "act1.delphi.opt_consume_forbidden_ichor",
+          "nextNodeId": "node_ending_forsaken",
+          "consequences": {
+            "godReputationDelta": { "zeus": -30, "apolo": -30 }
+          }
+        }
+      ]
+    },
+    {
+      "nodeId": "node_ending_forsaken",
+      "type": "ending",
+      "speakerKey": "npc.moiras_chorus",
+      "dialogueKey": "act1.delphi.forsaken_epilogue",
+      "options": [
+        {
+          "optionId": "opt_trigger_forsaken_ending",
+          "textKey": "ui.accept_fate",
+          "nextNodeId": null,
+          "consequences": {
+            "endingId": "ending_11_forsaken_oracle_hubris"
+          }
+        }
+      ]
+    },
+    {
+      "nodeId": "node_oracle_prophecy",
+      "type": "critical_decision",
+      "speakerKey": "npc.pythia_elder",
+      "dialogueKey": "act1.delphi.nemean_crossroads",
+      "options": [
+        {
+          "optionId": "opt_purify_nemea_altar",
+          "textKey": "act1.delphi.opt_purify_nemea_altar",
+          "nextNodeId": "node_act1_climax",
+          "conditions": {
+            "forbiddenLockedRoutes": ["route_council_of_athena"]
+          },
+          "consequences": {
+            "setFlags": ["purified_nemean_curse", "spared_labyrinth_oracle"],
+            "godReputationDelta": { "atenea": 15, "hera": 10 }
+          }
+        },
+        {
+          "optionId": "opt_forge_alliance_hephaestus",
+          "textKey": "act1.delphi.opt_forge_alliance_hephaestus",
+          "nextNodeId": "node_act1_climax",
+          "consequences": {
+            "setFlags": ["restored_sacred_forge"],
+            "godReputationDelta": { "hefesto": 20, "demeter": 15, "ares": -10 }
+          }
+        },
+        {
+          "optionId": "opt_tribute_aegean_tides",
+          "textKey": "act1.delphi.opt_tribute_aegean_tides",
+          "nextNodeId": "node_act1_climax",
+          "consequences": {
+            "setFlags": ["appeased_poseidon_tribute"],
+            "godReputationDelta": { "poseidon": 22, "atenea": -8 }
+          }
+        },
+        {
+          "optionId": "opt_heracles_vow_of_restraint",
+          "textKey": "act1.delphi.opt_heracles_vow_of_restraint",
+          "nextNodeId": "node_act1_climax",
+          "conditions": {
+            "allowedHeroes": ["heracles"]
+          },
+          "consequences": {
+            "setFlags": ["purified_nemean_curse", "refused_hera_vengeance"],
+            "godReputationDelta": { "hera": 15, "zeus": 15 }
+          }
+        }
+      ]
+    },
+    {
+      "nodeId": "node_act1_climax",
+      "type": "dialogue",
+      "speakerKey": "npc.pythia_elder",
+      "dialogueKey": "act1.delphi.march_to_labyrinth",
+      "options": [
+        {
+          "optionId": "opt_finish_act1",
+          "textKey": "ui.continue",
+          "nextNodeId": null,
+          "consequences": {
+            "setFlags": ["act1_completed"]
+          }
+        }
+      ]
+    }
+  ]
+}

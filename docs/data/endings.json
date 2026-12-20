@@ -1,0 +1,237 @@
+{
+  "version": "1.0.0",
+  "scope": "v1.0-acts-1-to-3",
+  "endings": [
+    {
+      "endingId": "ending_01_champion_of_olympus",
+      "priority": 100,
+      "category": "apotheosis",
+      "title": {
+        "es": "Ascensión al Trono del Rayo",
+        "en": "Ascension to the Thunder Throne",
+        "pt": "Ascensão ao Trono do Trovão"
+      },
+      "summary": {
+        "es": "El héroe restaura la concordia del Olimpo y asciende como semidiós inmortal bajo la venia de Zeus y Atenea.",
+        "en": "The hero restores Olympus' harmony and ascends as an immortal demigod blessed by Zeus and Athena.",
+        "pt": "O herói restaura a harmonia do Olimpo e ascende como semideus imortal abençoado por Zeus e Atena."
+      },
+      "conditions": {
+        "requiredFlags": ["olympus_concord_sealed", "act3_titan_echo_defeated"],
+        "forbiddenFlags": ["betrayed_delphi_sanctuary"],
+        "minGodReputation": { "zeus": 80, "atenea": 75 }
+      }
+    },
+    {
+      "endingId": "ending_02_twilight_iconoclast",
+      "priority": 95,
+      "category": "mortal_sovereignty",
+      "title": {
+        "es": "El Ocaso de los Inmortales",
+        "en": "Twilight of the Immortals",
+        "pt": "O Crepúsculo dos Imortais"
+      },
+      "summary": {
+        "es": "Rompes los hilos impuestos al mundo mortal, silenciando los altares olímpicos para inaugurar la era de la humanidad libre.",
+        "en": "You sever the threads binding mortals, silencing Olympian altars to usher in the age of free humanity.",
+        "pt": "Você rompe os fios que prendem os mortais, silenciando os altares olímpicos para iniciar a era da humanidade livre."
+      },
+      "conditions": {
+        "requiredFlags": ["defied_olympus_early", "severed_moiras_loom"],
+        "maxGodReputation": { "zeus": 25, "hera": 30 }
+      }
+    },
+    {
+      "endingId": "ending_03_aegis_strategist",
+      "priority": 90,
+      "category": "olympian_covenant",
+      "title": {
+        "es": "Arconte de la Égida Sabia",
+        "en": "Archon of the Wise Aegis",
+        "pt": "Arconte da Égide Sábia"
+      },
+      "summary": {
+        "es": "Bajo el pacto de Atenea, fundas una liga de polis gobernada por la razón y la justicia en lugar de la guerra ciega.",
+        "en": "Under Athena's covenant, you found a league of poleis ruled by reason and justice rather than blind war.",
+        "pt": "Sob o pacto de Atena, você funda uma liga de pólis governada pela razão e justiça em vez da guerra cega."
+      },
+      "conditions": {
+        "requiredFlags": ["swore_wisdom_oath", "spared_labyrinth_oracle"],
+        "forbiddenLockedRoutes": ["route_council_of_athena"],
+        "minGodReputation": { "atenea": 75 }
+      }
+    },
+    {
+      "endingId": "ending_04_blood_avatar_of_ares",
+      "priority": 88,
+      "category": "olympian_covenant",
+      "title": {
+        "es": "Heraldo de la Lanza Carmesí",
+        "en": "Herald of the Crimson Spear",
+        "pt": "Arauto da Lança Carmesim"
+      },
+      "summary": {
+        "es": "Ungido por Ares, unificas la Hélade a fuego y bronce; la paz existe solo porque nadie osa alzarse contra ti.",
+        "en": "Anointed by Ares, you unite Hellas through fire and bronze; peace endures only because none dare rise against you.",
+        "pt": "Ungido por Ares, você unifica a Hélade a fogo e bronze; a paz existe apenas porque ninguém ousa enfrentá-lo."
+      },
+      "conditions": {
+        "requiredFlags": ["swore_war_oath", "claimed_nemean_blood_rite"],
+        "forbiddenLockedRoutes": ["route_blood_of_ares"],
+        "minGodReputation": { "ares": 75 }
+      }
+    },
+    {
+      "endingId": "ending_05_trident_lord_of_seas",
+      "priority": 84,
+      "category": "olympian_covenant",
+      "title": {
+        "es": "Señor de los Mares Egeos",
+        "en": "Sovereign of the Aegean Seas",
+        "pt": "Senhor dos Mares Egeus"
+      },
+      "summary": {
+        "es": "Poseidón te confía el dominio de las rutas marítimas tras aplacar la furia abisal del Laberinto.",
+        "en": "Poseidon entrusts you with dominion over the sea lanes after appeasing the abyssal fury of the Labyrinth.",
+        "pt": "Posídon confia a você o domínio das rotas marítimas após aplacar a fúria abissal do Labirinto."
+      },
+      "conditions": {
+        "requiredFlags": ["appeased_poseidon_tribute"],
+        "minGodReputation": { "poseidon": 72 }
+      }
+    },
+    {
+      "endingId": "ending_06_heracles_thirteenth_labor",
+      "priority": 82,
+      "category": "secret_fate",
+      "title": {
+        "es": "El Decimotercer Trabajo",
+        "en": "The Thirteenth Labor",
+        "pt": "O Décimo Terceiro Trabalho"
+      },
+      "summary": {
+        "es": "Heracles redime su linaje sin reclamar divinidad, convirtiéndose en el guardián eterno entre mortales y titanes.",
+        "en": "Heracles redeems his lineage without claiming godhood, becoming the eternal warden between mortals and titans.",
+        "pt": "Héracles redime sua linhagem sem reclamar divindade, tornando-se o guardião eterno entre mortais e titãs."
+      },
+      "conditions": {
+        "allowedHeroes": ["heracles"],
+        "requiredFlags": ["purified_nemean_curse", "refused_hera_vengeance"],
+        "minGodReputation": { "zeus": 60, "hera": 55 }
+      }
+    },
+    {
+      "endingId": "ending_07_achilles_unbroken_heel",
+      "priority": 81,
+      "category": "secret_fate",
+      "title": {
+        "es": "Más Allá de la Gloria Efímera",
+        "en": "Beyond Fleeting Glory",
+        "pt": "Além da Glória Efêmera"
+      },
+      "summary": {
+        "es": "Aquiles desafía la profecía de su muerte temprana, eligiendo proteger a sus compañeros por encima de la fama inmortal.",
+        "en": "Achilles defies the prophecy of his early death, choosing to shield his comrades over immortal fame.",
+        "pt": "Aquiles desafia a profecia de sua morte precoce, escolhendo proteger seus companheiros acima da fama imortal."
+      },
+      "conditions": {
+        "allowedHeroes": ["aquiles"],
+        "requiredFlags": ["saved_delphi_vanguard"],
+        "forbiddenFlags": ["sacrificed_vanguard_for_glory"],
+        "minGodReputation": { "apolo": 55 }
+      }
+    },
+    {
+      "endingId": "ending_08_odysseus_golden_voyage",
+      "priority": 80,
+      "category": "secret_fate",
+      "title": {
+        "es": "El Retorno sin Tormenta",
+        "en": "The Stormless Return",
+        "pt": "O Retorno sem Tempestade"
+      },
+      "summary": {
+        "es": "Con ingenio puro, Odiseo reconcilia a Atenea y Poseidón y regresa a Ítaca sin perder un solo juramento.",
+        "en": "Through pure cunning, Odysseus reconciles Athena and Poseidon and returns to Ithaca without breaking an oath.",
+        "pt": "Com pura astúcia, Odisseu reconcilia Atena e Posídon e retorna a Ítaca sem quebrar um único juramento."
+      },
+      "conditions": {
+        "allowedHeroes": ["odiseo"],
+        "requiredFlags": ["outwitted_delphi_riddle"],
+        "minGodReputation": { "atenea": 65, "poseidon": 55, "hermes": 60 }
+      }
+    },
+    {
+      "endingId": "ending_09_flame_of_hephaestus",
+      "priority": 75,
+      "category": "olympian_covenant",
+      "title": {
+        "es": "Forjador de la Nueva Edad",
+        "en": "Forgemaster of the New Age",
+        "pt": "Forjador da Nova Era"
+      },
+      "summary": {
+        "es": "Aliado con Hefesto y Deméter, entregas el fuego divino y la abundancia a las ciudades devastadas por la guerra.",
+        "en": "Allied with Hephaestus and Demeter, you bring divine fire and abundance to war-torn cities.",
+        "pt": "Aliado a Hefesto e Deméter, você leva o fogo divino e a abundância às cidades devastadas pela guerra."
+      },
+      "conditions": {
+        "requiredFlags": ["restored_sacred_forge"],
+        "minGodReputation": { "hefesto": 70, "demeter": 65 }
+      }
+    },
+    {
+      "endingId": "ending_10_oracle_weaver_of_apollo",
+      "priority": 70,
+      "category": "olympian_covenant",
+      "title": {
+        "es": "Custodio del Vélo de Delfos",
+        "en": "Custodian of the Delphic Veil",
+        "pt": "Guardião do Véu de Delfos"
+      },
+      "summary": {
+        "es": "Te conviertes en la voz viva del Oráculo de Apolo, guiando el destino de reyes y héroes venideros.",
+        "en": "You become the living voice of Apollo's Oracle, guiding the fate of future kings and heroes.",
+        "pt": "Você se torna a voz viva do Oráculo de Apolo, guiando o destino de futuros reis e heróis."
+      },
+      "conditions": {
+        "requiredFlags": ["protected_pythia_sanctum"],
+        "minGodReputation": { "apolo": 70, "artemisa": 60 }
+      }
+    },
+    {
+      "endingId": "ending_11_forsaken_oracle_hubris",
+      "priority": 60,
+      "category": "tragic_hubris",
+      "title": {
+        "es": "Cenizas de Hubris en Delfos",
+        "en": "Ashes of Hubris at Delphi",
+        "pt": "Cinzas de Húbris em Delfos"
+      },
+      "summary": {
+        "es": "Al profanar el santuario sagrado y sacrificar a tus aliados por poder inmediato, las Moiras cortan tu hilo antes de tiempo.",
+        "en": "By desecrating the sacred sanctuary and sacrificing your allies for power, the Moirai cut your thread prematurely.",
+        "pt": "Ao profanar o santuário sagrado e sacrificar seus aliados por poder, as Moiras cortam seu fio prematuramente."
+      },
+      "conditions": {
+        "requiredFlags": ["betrayed_delphi_sanctuary"]
+      }
+    },
+    {
+      "endingId": "ending_12_wandering_myth_default",
+      "priority": 10,
+      "category": "mortal_sovereignty",
+      "title": {
+        "es": "Eco Errante de la Hélade",
+        "en": "Wandering Echo of Hellas",
+        "pt": "Eco Errante da Hélade"
+      },
+      "summary": {
+        "es": "Sobrevives a las pruebas sin atarte a ningún dios ni corona; tu nombre perdura en los cantos de los viajeros.",
+        "en": "You survive the trials bound to neither god nor crown; your name endures in travelers' songs.",
+        "pt": "Você sobrevive às provas sem se prender a deus ou coroa; seu nome perdura nos cantos dos viajantes."
+      },
+      "conditions": {}
+    }
+  ]
+}

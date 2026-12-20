@@ -18,3 +18,23 @@ catalogRouter.get('/heroes', (_req, res) => {
 catalogRouter.get('/olympians', (_req, res) => {
   res.json(readCatalog('olympians.json'));
 });
+
+catalogRouter.get('/progression', (_req, res) => {
+  res.json(readCatalog('progression.json'));
+});
+
+catalogRouter.get('/items', (_req, res) => {
+  res.json(readCatalog('items.json'));
+});
+
+catalogRouter.get('/bestiary', (_req, res) => {
+  res.json(readCatalog('bestiary-act1.json'));
+});
+
+catalogRouter.get('/endings', (_req, res) => {
+  res.json(readCatalog('endings.json'));
+});
+
+catalogRouter.get('/localization/act1', (_req, res) => {
+  res.json(readCatalog('localization-act1.json'));
+});

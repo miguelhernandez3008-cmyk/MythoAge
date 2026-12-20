@@ -9,6 +9,8 @@ import {
 import { createAuthRouter } from './modules/auth/auth.routes.js';
 import { AuthService } from './modules/auth/auth.service.js';
 import { catalogRouter } from './modules/catalog/catalog.routes.js';
+import { createMoirasRouter } from './modules/moiras/moiras.routes.js';
+import { MoirasService } from './modules/moiras/moiras.service.js';
 import {
   PostgresSaveSyncRepository,
   type ISaveSyncRepository
@@ -30,6 +32,7 @@ export function createApp(options: AppOptions = {}) {
 
   const authService = new AuthService(playerRepo);
   const syncService = new SaveSyncService(saveSyncRepo);
+  const moirasService = new MoirasService();
 
   app.use(helmet());
   app.use(cors());
@@ -49,6 +52,7 @@ export function createApp(options: AppOptions = {}) {
   app.use('/api/v1/catalog', catalogRouter);
   app.use('/api/v1/auth', createAuthRouter(authService));
   app.use('/api/v1/sync', createSyncRouter(syncService));
+  app.use('/api/v1/moiras', createMoirasRouter(moirasService));
 
   return app;
 }

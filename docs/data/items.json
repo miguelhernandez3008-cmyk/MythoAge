@@ -1,0 +1,97 @@
+{
+  "version": "1.0.0",
+  "maxInventorySlots": 60,
+  "items": [
+    {
+      "itemId": "xiphos_bronce",
+      "slot": "weapon",
+      "rarity": "comun",
+      "name": { "es": "Xiphos de Bronce", "en": "Bronze Xiphos", "pt": "Xiphos de Bronze" },
+      "statBonuses": { "ATK": 3, "AGI": 1 }
+    },
+    {
+      "itemId": "coraza_hoplita",
+      "slot": "armor",
+      "rarity": "comun",
+      "name": { "es": "Coraza de Hoplita", "en": "Hoplite Cuirass", "pt": "Couraça de Hoplita" },
+      "statBonuses": { "DEF": 4 }
+    },
+    {
+      "itemId": "ambrosia_menor",
+      "slot": "consumable",
+      "rarity": "raro",
+      "name": { "es": "Fragmento de Ambrosía", "en": "Ambrosia Shard", "pt": "Fragmento de Ambrósia" },
+      "statBonuses": {},
+      "healAmount": 180
+    },
+    {
+      "itemId": "clava_olivo_nemea",
+      "slot": "weapon",
+      "rarity": "epico",
+      "allowedHeroes": ["heracles"],
+      "name": { "es": "Clava de Olivo Sagrado", "en": "Sacred Olive Club", "pt": "Clava de Oliveira Sagrada" },
+      "statBonuses": { "ATK": 11, "DEF": 4 }
+    },
+    {
+      "itemId": "lanza_fresno_pelion",
+      "slot": "weapon",
+      "rarity": "epico",
+      "allowedHeroes": ["aquiles"],
+      "name": { "es": "Lanza de Fresno del Pelión", "en": "Pelion Ash Spear", "pt": "Lança de Freixo do Pélion" },
+      "statBonuses": { "ATK": 12, "AGI": 5 }
+    },
+    {
+      "itemId": "hoz_adamantina_harpe",
+      "slot": "weapon",
+      "rarity": "legendario",
+      "allowedHeroes": ["perseo"],
+      "name": { "es": "Harpe Adamantina", "en": "Adamantine Harpe", "pt": "Harpe Adamantina" },
+      "statBonuses": { "ATK": 13, "AGI": 8, "DIV": 4 }
+    },
+    {
+      "itemId": "espada_real_egeo",
+      "slot": "weapon",
+      "rarity": "epico",
+      "allowedHeroes": ["teseo"],
+      "name": { "es": "Espada Real de Egeo", "en": "Royal Sword of Aegeus", "pt": "Espada Real de Egeu" },
+      "statBonuses": { "ATK": 9, "DEF": 6, "INT": 3 }
+    },
+    {
+      "itemId": "arco_real_itaca",
+      "slot": "weapon",
+      "rarity": "legendario",
+      "allowedHeroes": ["odiseo"],
+      "name": { "es": "Arco Soberano de Ítaca", "en": "Sovereign Bow of Ithaca", "pt": "Arco Soberano de Ítaca" },
+      "statBonuses": { "ATK": 10, "INT": 12, "AGI": 5 }
+    },
+    {
+      "itemId": "espada_capitan_argo",
+      "slot": "weapon",
+      "rarity": "epico",
+      "allowedHeroes": ["jason"],
+      "name": { "es": "Hoja del Capitán del Argo", "en": "Blade of the Argo's Captain", "pt": "Lâmina do Capitão do Argo" },
+      "statBonuses": { "ATK": 9, "DIV": 7, "INT": 4 }
+    },
+    {
+      "itemId": "piel_leon_nemea",
+      "slot": "armor",
+      "rarity": "legendario",
+      "name": { "es": "Manto del León de Nemea", "en": "Mantle of the Nemean Lion", "pt": "Manto do Leão de Nemeia" },
+      "statBonuses": { "DEF": 14, "ATK": 4, "DIV": 3 }
+    },
+    {
+      "itemId": "talisman_oraculo_delfos",
+      "slot": "relic",
+      "rarity": "raro",
+      "name": { "es": "Talismán del Oráculo de Delfos", "en": "Delphi Oracle Talisman", "pt": "Talismã do Oráculo de Delfos" },
+      "statBonuses": { "DIV": 6, "INT": 4 }
+    },
+    {
+      "itemId": "egida_fragmento_divino",
+      "slot": "relic",
+      "rarity": "divino",
+      "name": { "es": "Sello Divino de la Égida", "en": "Divine Seal of the Aegis", "pt": "Selo Divino da Égide" },
+      "statBonuses": { "DEF": 12, "DIV": 15, "INT": 6 }
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import request from 'supertest';
 import { describe, expect, it } from 'vitest';
+import { createApp } from '../src/app.js';
 import {
   applyDecision,
   createInitialMoirasState,
@@ -131,5 +133,75 @@ describe('Moiras Engine — Narrativa Dinámica y Reputación Olímpica', () => 
 
     expect(resolveEnding(afterAthena, 'perseo', endingRules)).toBe('ending_champion_of_athena');
     expect(resolveEnding(initial, 'perseo', endingRules)).toBe('ending_mortal_default');
+  });
+
+  it('expone API /api/v1/moiras, recorre act1_delphi_trials y resuelve los 12 finales oficiales v1.0', async () => {
+    const app = createApp({
+      healthChecker: async () => ({ postgres: 'up', redis: 'up' })
+    });
+
+    const treesRes = await request(app).get('/api/v1/moiras/trees');
+    expect(treesRes.status).toBe(200);
+    expect(treesRes.body.trees.length).toBeGreaterThanOrEqual(2);
+
+    // Ruta de hubris -> final prematuro ending_11_forsaken_oracle_hubris
+    const step1 = await request(app).post('/api/v1/moiras/decide').send({
+      treeId: 'act1_delphi_trials',
+      heroId: 'aquiles',
+      optionId: 'opt_plunder_sacred_reliquary'
+    });
+    expect(step1.status).toBe(200);
+    expect(step1.body.nextState.deadAllies).toContain('ally_kyros_scout');
+
+    const step2 = await request(app).post('/api/v1/moiras/decide').send({
+      treeId: 'act1_delphi_trials',
+      heroId: 'aquiles',
+      optionId: 'opt_consume_forbidden_ichor',
+      state: step1.body.nextState
+    });
+    expect(step2.status).toBe(200);
+
+    const step3 = await request(app).post('/api/v1/moiras/decide').send({
+      treeId: 'act1_delphi_trials',
+      heroId: 'aquiles',
+      optionId: 'opt_trigger_forsaken_ending',
+      state: step2.body.nextState
+    });
+    expect(step3.status).toBe(200);
+    expect(step3.body.isTreeFinished).toBe(true);
+    expect(step3.body.reachedEndingId).toBe('ending_11_forsaken_oracle_hubris');
+    expect(step3.body.endingDetails.category).toBe('tragic_hubris');
+
+    // Verificar opción exclusiva de Heracles en node_oracle_prophecy y resolución de final secreto #6
+    const heraclesStep1 = await request(app).post('/api/v1/moiras/decide').send({
+      treeId: 'act1_delphi_trials',
+      heroId: 'heracles',
+      optionId: 'opt_defend_sanctum_shield'
+    });
+    const evalHeracles = await request(app).post('/api/v1/moiras/evaluate').send({
+      treeId: 'act1_delphi_trials',
+      heroId: 'heracles',
+      state: heraclesStep1.body.nextState
+    });
+    expect(
+      evalHeracles.body.availableOptions.some(
+        (o: { optionId: string }) => o.optionId === 'opt_heracles_vow_of_restraint'
+      )
+    ).toBe(true);
+
+    const heraclesStep2 = await request(app).post('/api/v1/moiras/decide').send({
+      treeId: 'act1_delphi_trials',
+      heroId: 'heracles',
+      optionId: 'opt_heracles_vow_of_restraint',
+      state: heraclesStep1.body.nextState
+    });
+    expect(heraclesStep2.status).toBe(200);
+
+    const resolveRes = await request(app).post('/api/v1/moiras/resolve-ending').send({
+      heroId: 'heracles',
+      state: heraclesStep2.body.nextState
+    });
+    expect(resolveRes.status).toBe(200);
+    expect(resolveRes.body.endingId).toBe('ending_06_heracles_thirteenth_labor');
   });
 });

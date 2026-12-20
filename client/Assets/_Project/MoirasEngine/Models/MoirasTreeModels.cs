@@ -60,7 +60,17 @@ namespace OlympusReborn.MoirasEngine.Models
         public string Version = "1.0.0";
         public string TreeId = string.Empty;
         public int Act = 1;
+        public List<HeroId> HeroFilter = new();
         public string EntryNodeId = string.Empty;
         public List<MoirasNarrativeNode> Nodes = new();
+    }
+
+    [Serializable]
+    public sealed class EndingRule
+    {
+        public string EndingId = string.Empty;
+        public int Priority;
+        public string Category = string.Empty;
+        public MoirasCondition? Conditions;
     }
 }

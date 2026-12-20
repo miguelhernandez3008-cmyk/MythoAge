@@ -1,0 +1,488 @@
+{
+  "version": "1.0.0",
+  "maxLevel": 50,
+  "xpCurve": {
+    "baseXp": 100,
+    "exponent": 1.55,
+    "linearStep": 45
+  },
+  "combatConstants": {
+    "baseHp": 250,
+    "hpPerDef": 14,
+    "hpPerLevel": 22,
+    "baseDivineEnergy": 100,
+    "divineEnergyPerDiv": 3,
+    "defenseMitigationConstant": 120,
+    "baseCritChance": 0.05,
+    "critChancePerAgi": 0.003,
+    "maxCritChance": 0.60,
+    "baseCritMultiplier": 1.50,
+    "critMultiplierPerInt": 0.01,
+    "dodgeDurationSeconds": 0.55,
+    "dodgeIFrameStartSeconds": 0.05,
+    "dodgeIFrameEndSeconds": 0.38,
+    "dodgeStaminaCooldownSeconds": 1.10
+  },
+  "archetypeGrowthPerLevel": {
+    "brawler_tank": { "ATK": 2.4, "DEF": 2.5, "AGI": 0.9, "INT": 0.7, "DIV": 1.5 },
+    "duelist_vanguard": { "ATK": 2.7, "DEF": 1.5, "AGI": 2.3, "INT": 0.8, "DIV": 1.2 },
+    "agile_slayer": { "ATK": 2.1, "DEF": 1.3, "AGI": 2.5, "INT": 1.3, "DIV": 1.4 },
+    "tactical_fighter": { "ATK": 1.9, "DEF": 2.1, "AGI": 1.6, "INT": 1.7, "DIV": 1.3 },
+    "ranged_strategist": { "ATK": 1.8, "DEF": 1.2, "AGI": 2.0, "INT": 2.6, "DIV": 1.2 },
+    "commander_hybrid": { "ATK": 1.9, "DEF": 1.7, "AGI": 1.6, "INT": 1.8, "DIV": 1.9 }
+  },
+  "abilities": [
+    {
+      "abilityId": "golpe_de_nemea",
+      "heroId": "heracles",
+      "slot": "primary",
+      "name": { "es": "Golpe de Nemea", "en": "Nemean Strike", "pt": "Golpe de Nemeia" },
+      "damageType": "physical",
+      "scalingStat": "ATK",
+      "powerMultiplier": 1.65,
+      "cooldownSeconds": 4.0,
+      "divineCost": 10,
+      "statusEffect": "stun"
+    },
+    {
+      "abilityId": "rugido_del_leon",
+      "heroId": "heracles",
+      "slot": "secondary",
+      "name": { "es": "Rugido del León", "en": "Lion's Roar", "pt": "Rugido do Leão" },
+      "damageType": "utility",
+      "scalingStat": "DEF",
+      "powerMultiplier": 0.8,
+      "cooldownSeconds": 10.0,
+      "divineCost": 20,
+      "statusEffect": "taunt"
+    },
+    {
+      "abilityId": "lanzamiento_titanico",
+      "heroId": "heracles",
+      "slot": "mobility",
+      "name": { "es": "Lanzamiento Titánico", "en": "Titanic Charge", "pt": "Investida Titânica" },
+      "damageType": "physical",
+      "scalingStat": "ATK",
+      "powerMultiplier": 1.9,
+      "cooldownSeconds": 8.0,
+      "divineCost": 25,
+      "statusEffect": "stun"
+    },
+    {
+      "abilityId": "furia_de_los_trabajos",
+      "heroId": "heracles",
+      "slot": "ultimate",
+      "name": { "es": "Furia de los Doce Trabajos", "en": "Fury of the Labors", "pt": "Fúria dos Trabalhos" },
+      "damageType": "hybrid",
+      "scalingStat": "ATK",
+      "powerMultiplier": 3.4,
+      "cooldownSeconds": 28.0,
+      "divineCost": 65,
+      "statusEffect": "stun"
+    },
+    {
+      "abilityId": "estocada_relampago",
+      "heroId": "aquiles",
+      "slot": "primary",
+      "name": { "es": "Estocada Relámpago", "en": "Lightning Thrust", "pt": "Estocada Relâmpago" },
+      "damageType": "physical",
+      "scalingStat": "ATK",
+      "powerMultiplier": 1.75,
+      "cooldownSeconds": 3.5,
+      "divineCost": 10,
+      "statusEffect": "bleed"
+    },
+    {
+      "abilityId": "guardia_estigia",
+      "heroId": "aquiles",
+      "slot": "secondary",
+      "name": { "es": "Guardia del Estigia", "en": "Stygian Guard", "pt": "Guarda do Estige" },
+      "damageType": "utility",
+      "scalingStat": "DEF",
+      "powerMultiplier": 0.0,
+      "cooldownSeconds": 12.0,
+      "divineCost": 25,
+      "statusEffect": "shield"
+    },
+    {
+      "abilityId": "salto_de_troya",
+      "heroId": "aquiles",
+      "slot": "mobility",
+      "name": { "es": "Salto de Troya", "en": "Leap of Troy", "pt": "Salto de Troia" },
+      "damageType": "physical",
+      "scalingStat": "AGI",
+      "powerMultiplier": 1.85,
+      "cooldownSeconds": 7.0,
+      "divineCost": 20,
+      "statusEffect": "haste"
+    },
+    {
+      "abilityId": "colera_de_aquiles",
+      "heroId": "aquiles",
+      "slot": "ultimate",
+      "name": { "es": "Cólera de Aquiles", "en": "Wrath of Achilles", "pt": "Cólera de Aquiles" },
+      "damageType": "hybrid",
+      "scalingStat": "ATK",
+      "powerMultiplier": 3.6,
+      "cooldownSeconds": 26.0,
+      "divineCost": 70,
+      "statusEffect": "bleed"
+    },
+    {
+      "abilityId": "corte_de_harpe",
+      "heroId": "perseo",
+      "slot": "primary",
+      "name": { "es": "Corte de Harpe", "en": "Harpe Slash", "pt": "Corte de Harpe" },
+      "damageType": "physical",
+      "scalingStat": "AGI",
+      "powerMultiplier": 1.6,
+      "cooldownSeconds": 3.0,
+      "divineCost": 10,
+      "statusEffect": "bleed"
+    },
+    {
+      "abilityId": "reflejo_de_egida",
+      "heroId": "perseo",
+      "slot": "secondary",
+      "name": { "es": "Reflejo de la Égida", "en": "Aegis Reflection", "pt": "Reflexo da Égide" },
+      "damageType": "divine",
+      "scalingStat": "DIV",
+      "powerMultiplier": 1.4,
+      "cooldownSeconds": 11.0,
+      "divineCost": 25,
+      "statusEffect": "shield"
+    },
+    {
+      "abilityId": "impulso_alado",
+      "heroId": "perseo",
+      "slot": "mobility",
+      "name": { "es": "Impulso Alado", "en": "Winged Dash", "pt": "Impulso Alado" },
+      "damageType": "hybrid",
+      "scalingStat": "AGI",
+      "powerMultiplier": 1.5,
+      "cooldownSeconds": 6.0,
+      "divineCost": 15,
+      "statusEffect": "haste"
+    },
+    {
+      "abilityId": "mirada_de_medusa",
+      "heroId": "perseo",
+      "slot": "ultimate",
+      "name": { "es": "Mirada de Medusa", "en": "Gaze of Medusa", "pt": "Olhar de Medusa" },
+      "damageType": "divine",
+      "scalingStat": "DIV",
+      "powerMultiplier": 3.1,
+      "cooldownSeconds": 30.0,
+      "divineCost": 75,
+      "statusEffect": "petrify"
+    },
+    {
+      "abilityId": "embestida_del_laberinto",
+      "heroId": "teseo",
+      "slot": "primary",
+      "name": { "es": "Embestida del Laberinto", "en": "Labyrinth Lunge", "pt": "Investida do Labirinto" },
+      "damageType": "physical",
+      "scalingStat": "ATK",
+      "powerMultiplier": 1.55,
+      "cooldownSeconds": 4.0,
+      "divineCost": 10,
+      "statusEffect": null
+    },
+    {
+      "abilityId": "trampa_de_hilo",
+      "heroId": "teseo",
+      "slot": "secondary",
+      "name": { "es": "Trampa de Hilo de Ariadna", "en": "Ariadne's Thread Snare", "pt": "Armadilha de Fio de Ariadne" },
+      "damageType": "hybrid",
+      "scalingStat": "INT",
+      "powerMultiplier": 1.25,
+      "cooldownSeconds": 9.0,
+      "divineCost": 20,
+      "statusEffect": "mark"
+    },
+    {
+      "abilityId": "baluarte_atico",
+      "heroId": "teseo",
+      "slot": "mobility",
+      "name": { "es": "Baluarte Ático", "en": "Attic Bulwark", "pt": "Baluarte Ático" },
+      "damageType": "utility",
+      "scalingStat": "DEF",
+      "powerMultiplier": 0.9,
+      "cooldownSeconds": 10.0,
+      "divineCost": 20,
+      "statusEffect": "shield"
+    },
+    {
+      "abilityId": "juicio_del_minotauro",
+      "heroId": "teseo",
+      "slot": "ultimate",
+      "name": { "es": "Juicio del Minotauro", "en": "Judgment of the Minotaur", "pt": "Julgamento do Minotauro" },
+      "damageType": "hybrid",
+      "scalingStat": "ATK",
+      "powerMultiplier": 3.25,
+      "cooldownSeconds": 27.0,
+      "divineCost": 65,
+      "statusEffect": "stun"
+    },
+    {
+      "abilityId": "flecha_penetrante",
+      "heroId": "odiseo",
+      "slot": "primary",
+      "name": { "es": "Flecha Penetrante", "en": "Piercing Arrow", "pt": "Flecha Penetrante" },
+      "damageType": "physical",
+      "scalingStat": "INT",
+      "powerMultiplier": 1.65,
+      "cooldownSeconds": 3.2,
+      "divineCost": 10,
+      "statusEffect": "mark"
+    },
+    {
+      "abilityId": "trampa_tactica",
+      "heroId": "odiseo",
+      "slot": "secondary",
+      "name": { "es": "Trampa Táctica", "en": "Tactical Trap", "pt": "Armadilha Tática" },
+      "damageType": "hybrid",
+      "scalingStat": "INT",
+      "powerMultiplier": 1.45,
+      "cooldownSeconds": 9.5,
+      "divineCost": 20,
+      "statusEffect": "stun"
+    },
+    {
+      "abilityId": "finta_de_itaca",
+      "heroId": "odiseo",
+      "slot": "mobility",
+      "name": { "es": "Finta de Ítaca", "en": "Ithacan Feint", "pt": "Finta de Ítaca" },
+      "damageType": "utility",
+      "scalingStat": "AGI",
+      "powerMultiplier": 0.7,
+      "cooldownSeconds": 6.5,
+      "divineCost": 15,
+      "statusEffect": "haste"
+    },
+    {
+      "abilityId": "lluvia_de_estratega",
+      "heroId": "odiseo",
+      "slot": "ultimate",
+      "name": { "es": "Lluvia del Estratega", "en": "Strategist's Volley", "pt": "Chuva do Estrategista" },
+      "damageType": "hybrid",
+      "scalingStat": "INT",
+      "powerMultiplier": 3.3,
+      "cooldownSeconds": 25.0,
+      "divineCost": 65,
+      "statusEffect": "mark"
+    },
+    {
+      "abilityId": "tajo_del_capitan",
+      "heroId": "jason",
+      "slot": "primary",
+      "name": { "es": "Tajo del Capitán", "en": "Captain's Cleave", "pt": "Corte do Capitão" },
+      "damageType": "physical",
+      "scalingStat": "ATK",
+      "powerMultiplier": 1.55,
+      "cooldownSeconds": 3.8,
+      "divineCost": 10,
+      "statusEffect": null
+    },
+    {
+      "abilityId": "llamado_argonauta",
+      "heroId": "jason",
+      "slot": "secondary",
+      "name": { "es": "Llamado Argonauta", "en": "Argonaut Rally", "pt": "Chamado Argonauta" },
+      "damageType": "divine",
+      "scalingStat": "DIV",
+      "powerMultiplier": 1.2,
+      "cooldownSeconds": 11.0,
+      "divineCost": 25,
+      "statusEffect": "inspire"
+    },
+    {
+      "abilityId": "aura_del_vellocino",
+      "heroId": "jason",
+      "slot": "mobility",
+      "name": { "es": "Aura del Vellocino", "en": "Golden Fleece Aura", "pt": "Aura do Velocino" },
+      "damageType": "utility",
+      "scalingStat": "DIV",
+      "powerMultiplier": 0.0,
+      "cooldownSeconds": 12.0,
+      "divineCost": 25,
+      "statusEffect": "shield"
+    },
+    {
+      "abilityId": "bendicion_de_hera",
+      "heroId": "jason",
+      "slot": "ultimate",
+      "name": { "es": "Bendición Soberana de Hera", "en": "Hera's Sovereign Blessing", "pt": "Bênção Soberana de Hera" },
+      "damageType": "divine",
+      "scalingStat": "DIV",
+      "powerMultiplier": 3.2,
+      "cooldownSeconds": 28.0,
+      "divineCost": 70,
+      "statusEffect": "inspire"
+    }
+  ],
+  "skillBranches": [
+    {
+      "branchId": "fuerza_nemea",
+      "heroId": "heracles",
+      "nodes": [
+        { "skillId": "fuerza_nemea_t1", "tier": 1, "requiredLevel": 2, "statBonuses": { "ATK": 4, "DEF": 2 } },
+        { "skillId": "fuerza_nemea_t2", "tier": 2, "requiredLevel": 12, "statBonuses": { "ATK": 7, "DEF": 3 } },
+        { "skillId": "fuerza_nemea_t3", "tier": 3, "requiredLevel": 25, "statBonuses": { "ATK": 12, "DEF": 5 } }
+      ]
+    },
+    {
+      "branchId": "ira_de_zeus",
+      "heroId": "heracles",
+      "nodes": [
+        { "skillId": "ira_de_zeus_t1", "tier": 1, "requiredLevel": 4, "statBonuses": { "ATK": 3, "DIV": 3 } },
+        { "skillId": "ira_de_zeus_t2", "tier": 2, "requiredLevel": 16, "statBonuses": { "ATK": 5, "DIV": 6 } },
+        { "skillId": "ira_de_zeus_t3", "tier": 3, "requiredLevel": 30, "statBonuses": { "ATK": 8, "DIV": 10 } }
+      ]
+    },
+    {
+      "branchId": "resistencia_titanica",
+      "heroId": "heracles",
+      "nodes": [
+        { "skillId": "resistencia_titanica_t1", "tier": 1, "requiredLevel": 6, "statBonuses": { "DEF": 5 } },
+        { "skillId": "resistencia_titanica_t2", "tier": 2, "requiredLevel": 18, "statBonuses": { "DEF": 9, "DIV": 2 } },
+        { "skillId": "resistencia_titanica_t3", "tier": 3, "requiredLevel": 35, "statBonuses": { "DEF": 15, "ATK": 4 } }
+      ]
+    },
+    {
+      "branchId": "lanza_mirmidona",
+      "heroId": "aquiles",
+      "nodes": [
+        { "skillId": "lanza_mirmidona_t1", "tier": 1, "requiredLevel": 2, "statBonuses": { "ATK": 4, "AGI": 2 } },
+        { "skillId": "lanza_mirmidona_t2", "tier": 2, "requiredLevel": 12, "statBonuses": { "ATK": 8, "AGI": 4 } },
+        { "skillId": "lanza_mirmidona_t3", "tier": 3, "requiredLevel": 25, "statBonuses": { "ATK": 13, "AGI": 6 } }
+      ]
+    },
+    {
+      "branchId": "piel_del_estigia",
+      "heroId": "aquiles",
+      "nodes": [
+        { "skillId": "piel_del_estigia_t1", "tier": 1, "requiredLevel": 4, "statBonuses": { "DEF": 4, "DIV": 2 } },
+        { "skillId": "piel_del_estigia_t2", "tier": 2, "requiredLevel": 16, "statBonuses": { "DEF": 7, "DIV": 4 } },
+        { "skillId": "piel_del_estigia_t3", "tier": 3, "requiredLevel": 30, "statBonuses": { "DEF": 11, "DIV": 7 } }
+      ]
+    },
+    {
+      "branchId": "colera_inmortal",
+      "heroId": "aquiles",
+      "nodes": [
+        { "skillId": "colera_inmortal_t1", "tier": 1, "requiredLevel": 6, "statBonuses": { "ATK": 3, "AGI": 3 } },
+        { "skillId": "colera_inmortal_t2", "tier": 2, "requiredLevel": 18, "statBonuses": { "ATK": 6, "AGI": 6 } },
+        { "skillId": "colera_inmortal_t3", "tier": 3, "requiredLevel": 35, "statBonuses": { "ATK": 10, "AGI": 9 } }
+      ]
+    },
+    {
+      "branchId": "filo_de_harpe",
+      "heroId": "perseo",
+      "nodes": [
+        { "skillId": "filo_de_harpe_t1", "tier": 1, "requiredLevel": 2, "statBonuses": { "AGI": 4, "ATK": 2 } },
+        { "skillId": "filo_de_harpe_t2", "tier": 2, "requiredLevel": 12, "statBonuses": { "AGI": 7, "ATK": 5 } },
+        { "skillId": "filo_de_harpe_t3", "tier": 3, "requiredLevel": 25, "statBonuses": { "AGI": 11, "ATK": 8 } }
+      ]
+    },
+    {
+      "branchId": "egida_espejada",
+      "heroId": "perseo",
+      "nodes": [
+        { "skillId": "egida_espejada_t1", "tier": 1, "requiredLevel": 4, "statBonuses": { "DIV": 4, "DEF": 2 } },
+        { "skillId": "egida_espejada_t2", "tier": 2, "requiredLevel": 16, "statBonuses": { "DIV": 7, "DEF": 4 } },
+        { "skillId": "egida_espejada_t3", "tier": 3, "requiredLevel": 30, "statBonuses": { "DIV": 12, "DEF": 6 } }
+      ]
+    },
+    {
+      "branchId": "sandalias_aladas",
+      "heroId": "perseo",
+      "nodes": [
+        { "skillId": "sandalias_aladas_t1", "tier": 1, "requiredLevel": 6, "statBonuses": { "AGI": 4, "INT": 2 } },
+        { "skillId": "sandalias_aladas_t2", "tier": 2, "requiredLevel": 18, "statBonuses": { "AGI": 8, "INT": 4 } },
+        { "skillId": "sandalias_aladas_t3", "tier": 3, "requiredLevel": 35, "statBonuses": { "AGI": 12, "INT": 6 } }
+      ]
+    },
+    {
+      "branchId": "espada_de_egeo",
+      "heroId": "teseo",
+      "nodes": [
+        { "skillId": "espada_de_egeo_t1", "tier": 1, "requiredLevel": 2, "statBonuses": { "ATK": 3, "DEF": 3 } },
+        { "skillId": "espada_de_egeo_t2", "tier": 2, "requiredLevel": 12, "statBonuses": { "ATK": 6, "DEF": 6 } },
+        { "skillId": "espada_de_egeo_t3", "tier": 3, "requiredLevel": 25, "statBonuses": { "ATK": 10, "DEF": 9 } }
+      ]
+    },
+    {
+      "branchId": "hilo_de_ariadna",
+      "heroId": "teseo",
+      "nodes": [
+        { "skillId": "hilo_de_ariadna_t1", "tier": 1, "requiredLevel": 4, "statBonuses": { "INT": 4, "AGI": 2 } },
+        { "skillId": "hilo_de_ariadna_t2", "tier": 2, "requiredLevel": 16, "statBonuses": { "INT": 7, "AGI": 4 } },
+        { "skillId": "hilo_de_ariadna_t3", "tier": 3, "requiredLevel": 30, "statBonuses": { "INT": 11, "AGI": 7 } }
+      ]
+    },
+    {
+      "branchId": "voluntad_de_atenas",
+      "heroId": "teseo",
+      "nodes": [
+        { "skillId": "voluntad_de_atenas_t1", "tier": 1, "requiredLevel": 6, "statBonuses": { "DEF": 4, "DIV": 2 } },
+        { "skillId": "voluntad_de_atenas_t2", "tier": 2, "requiredLevel": 18, "statBonuses": { "DEF": 7, "DIV": 5 } },
+        { "skillId": "voluntad_de_atenas_t3", "tier": 3, "requiredLevel": 35, "statBonuses": { "DEF": 12, "DIV": 7 } }
+      ]
+    },
+    {
+      "branchId": "arco_de_itaca",
+      "heroId": "odiseo",
+      "nodes": [
+        { "skillId": "arco_de_itaca_t1", "tier": 1, "requiredLevel": 2, "statBonuses": { "INT": 4, "ATK": 2 } },
+        { "skillId": "arco_de_itaca_t2", "tier": 2, "requiredLevel": 12, "statBonuses": { "INT": 7, "ATK": 5 } },
+        { "skillId": "arco_de_itaca_t3", "tier": 3, "requiredLevel": 25, "statBonuses": { "INT": 12, "ATK": 7 } }
+      ]
+    },
+    {
+      "branchId": "estratagema_troyana",
+      "heroId": "odiseo",
+      "nodes": [
+        { "skillId": "estratagema_troyana_t1", "tier": 1, "requiredLevel": 4, "statBonuses": { "INT": 4, "AGI": 2 } },
+        { "skillId": "estratagema_troyana_t2", "tier": 2, "requiredLevel": 16, "statBonuses": { "INT": 8, "AGI": 4 } },
+        { "skillId": "estratagema_troyana_t3", "tier": 3, "requiredLevel": 30, "statBonuses": { "INT": 13, "AGI": 6 } }
+      ]
+    },
+    {
+      "branchId": "navegante_indomable",
+      "heroId": "odiseo",
+      "nodes": [
+        { "skillId": "navegante_indomable_t1", "tier": 1, "requiredLevel": 6, "statBonuses": { "AGI": 3, "DEF": 3 } },
+        { "skillId": "navegante_indomable_t2", "tier": 2, "requiredLevel": 18, "statBonuses": { "AGI": 6, "DEF": 5 } },
+        { "skillId": "navegante_indomable_t3", "tier": 3, "requiredLevel": 35, "statBonuses": { "AGI": 10, "DEF": 8 } }
+      ]
+    },
+    {
+      "branchId": "estandarte_del_argo",
+      "heroId": "jason",
+      "nodes": [
+        { "skillId": "estandarte_del_argo_t1", "tier": 1, "requiredLevel": 2, "statBonuses": { "ATK": 3, "INT": 3 } },
+        { "skillId": "estandarte_del_argo_t2", "tier": 2, "requiredLevel": 12, "statBonuses": { "ATK": 6, "INT": 6 } },
+        { "skillId": "estandarte_del_argo_t3", "tier": 3, "requiredLevel": 25, "statBonuses": { "ATK": 10, "INT": 9 } }
+      ]
+    },
+    {
+      "branchId": "gracia_de_hera",
+      "heroId": "jason",
+      "nodes": [
+        { "skillId": "gracia_de_hera_t1", "tier": 1, "requiredLevel": 4, "statBonuses": { "DIV": 4, "DEF": 2 } },
+        { "skillId": "gracia_de_hera_t2", "tier": 2, "requiredLevel": 16, "statBonuses": { "DIV": 8, "DEF": 4 } },
+        { "skillId": "gracia_de_hera_t3", "tier": 3, "requiredLevel": 30, "statBonuses": { "DIV": 13, "DEF": 6 } }
+      ]
+    },
+    {
+      "branchId": "luz_del_vellocino",
+      "heroId": "jason",
+      "nodes": [
+        { "skillId": "luz_del_vellocino_t1", "tier": 1, "requiredLevel": 6, "statBonuses": { "DIV": 3, "AGI": 3 } },
+        { "skillId": "luz_del_vellocino_t2", "tier": 2, "requiredLevel": 18, "statBonuses": { "DIV": 6, "AGI": 5 } },
+        { "skillId": "luz_del_vellocino_t3", "tier": 3, "requiredLevel": 35, "statBonuses": { "DIV": 10, "AGI": 9 } }
+      ]
+    }
+  ]
+}

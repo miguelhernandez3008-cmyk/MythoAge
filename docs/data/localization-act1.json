@@ -1,0 +1,151 @@
+{
+  "version": "1.0.0",
+  "locales": ["es", "en", "pt"],
+  "entries": {
+    "ui.continue": {
+      "es": "Continuar",
+      "en": "Continue",
+      "pt": "Continuar"
+    },
+    "ui.accept_fate": {
+      "es": "Aceptar el juicio de las Moiras",
+      "en": "Accept the judgment of the Moirai",
+      "pt": "Aceitar o julgamento das Moiras"
+    },
+    "npc.priestess_delphi": {
+      "es": "Sacerdotisa de Delfos",
+      "en": "Priestess of Delphi",
+      "pt": "Sacerdotisa de Delfos"
+    },
+    "npc.pythia_elder": {
+      "es": "Pitia Mayor del Oráculo",
+      "en": "High Pythia of the Oracle",
+      "pt": "Pítia Maior do Oráculo"
+    },
+    "npc.moiras_chorus": {
+      "es": "Coro de las Tres Moiras",
+      "en": "Chorus of the Three Moirai",
+      "pt": "Coro das Três Moiras"
+    },
+    "god.atenea": {
+      "es": "Atenea",
+      "en": "Athena",
+      "pt": "Atena"
+    },
+    "god.ares": {
+      "es": "Ares",
+      "en": "Ares",
+      "pt": "Ares"
+    },
+    "act1.prologue.altar_dilemma": {
+      "es": "El fuego del altar tiembla ante tres destinos. ¿A qué poder confiarás tu juramento antes de cruzar hacia Nemea?",
+      "en": "The altar flame trembles before three fates. To what power will you pledge your oath before crossing into Nemea?",
+      "pt": "A chama do altar treme diante de três destinos. A qual poder confiará seu juramento antes de cruzar para Nemeia?"
+    },
+    "act1.prologue.opt_oath_athena": {
+      "es": "Jurar sabiduría y estrategia ante la égida de Atenea",
+      "en": "Swear wisdom and strategy before Athena's aegis",
+      "pt": "Jurar sabedoria e estratégia diante da égide de Atena"
+    },
+    "act1.prologue.opt_oath_ares": {
+      "es": "Consagrar el acero a la furia implacable de Ares",
+      "en": "Consecrate your steel to Ares' relentless fury",
+      "pt": "Consagrar o aço à fúria implacável de Ares"
+    },
+    "act1.prologue.opt_defy_gods": {
+      "es": "Rechazar los altares: mi destino pertenece a manos mortales",
+      "en": "Reject the altars: my fate belongs in mortal hands",
+      "pt": "Rejeitar os altares: meu destino pertence a mãos mortais"
+    },
+    "act1.prologue.athena_response": {
+      "es": "La claridad guiará tu filo donde la fuerza ciega fracasa.",
+      "en": "Clarity shall guide your blade where blind strength fails.",
+      "pt": "A clareza guiará sua lâmina onde a força cega fracassa."
+    },
+    "act1.prologue.ares_response": {
+      "es": "¡Que la tierra tiemble bajo tus pasos y ningún enemigo conozca clemencia!",
+      "en": "Let the earth tremble beneath your stride and no foe know mercy!",
+      "pt": "Que a terra trema sob seus passos e nenhum inimigo conheça clemência!"
+    },
+    "act1.prologue.mortal_response": {
+      "es": "Camino peligroso eliges, mortal. Los cielos observan con recelo tu orgullo.",
+      "en": "A perilous road you choose, mortal. The heavens watch your pride warily.",
+      "pt": "Caminho perigoso escolhes, mortal. Os céus observam seu orgulho com cautela."
+    },
+    "act1.delphi.gates_under_siege": {
+      "es": "¡Las puertas sagradas de Delfos arden! Los hoplitas corruptos asaltan el templo mientras el explorador Kyros resiste herido en la vanguardia.",
+      "en": "The sacred gates of Delphi burn! Corrupted hoplites storm the temple while scout Kyros holds the vanguard wounded.",
+      "pt": "As portas sagradas de Delfos ardem! Hoplitas corrompidos atacam o templo enquanto o batedor Kyros resiste ferido na vanguarda."
+    },
+    "act1.delphi.opt_defend_sanctum_shield": {
+      "es": "Formar línea defensiva para salvar a Kyros y proteger a la Pitia",
+      "en": "Form a defensive line to save Kyros and shield the Pythia",
+      "pt": "Formar linha defensiva para salvar Kyros e proteger a Pítia"
+    },
+    "act1.delphi.opt_slaughter_invaders_fury": {
+      "es": "Lanzar una carga sangrienta sin importar las bajas aliadas",
+      "en": "Launch a blood-soaked charge regardless of allied casualties",
+      "pt": "Lançar uma investida sangrenta sem se importar com baixas aliadas"
+    },
+    "act1.delphi.opt_ambush_flank_cunning": {
+      "es": "Rodear por las columnas del santuario y tender una emboscada táctica",
+      "en": "Flank through the sanctuary columns and spring a tactical ambush",
+      "pt": "Contornar pelas colunas do santuário e armar uma emboscada tática"
+    },
+    "act1.delphi.opt_plunder_sacred_reliquary": {
+      "es": "Aprovechar el caos para saquear el relicario prohibido de Apolo",
+      "en": "Exploit the chaos to plunder Apollo's forbidden reliquary",
+      "pt": "Aproveitar o caos para saquear o relicário proibido de Apolo"
+    },
+    "act1.delphi.hubris_warning": {
+      "es": "El icor robado quema tus manos. Cloto, Láquesis y Átropos alzan las tijeras sobre tu hilo mortal.",
+      "en": "The stolen ichor sears your hands. Clotho, Lachesis, and Atropos raise their shears above your mortal thread.",
+      "pt": "O icor roubado queima suas mãos. Cloto, Láquesis e Átropos erguem as tesouras sobre seu fio mortal."
+    },
+    "act1.delphi.opt_repent_return_relic": {
+      "es": "Devolver el icor al altar y aceptar la penitencia del Oráculo",
+      "en": "Return the ichor to the altar and accept the Oracle's penance",
+      "pt": "Devolver o icor ao altar e aceitar a penitência do Oráculo"
+    },
+    "act1.delphi.opt_consume_forbidden_ichor": {
+      "es": "Beber el icor divino desafiando a las Moiras",
+      "en": "Drink the divine ichor in defiance of the Moirai",
+      "pt": "Beber o icor divino desafiando as Moiras"
+    },
+    "act1.delphi.forsaken_epilogue": {
+      "es": "El fuego solar consume tu cuerpo mortal incapaz de contener la furia de Apolo. Tu leyenda termina en cenizas.",
+      "en": "Solar fire consumes your mortal vessel, unable to contain Apollo's wrath. Your legend ends in ash.",
+      "pt": "O fogo solar consome seu corpo mortal, incapaz de conter a fúria de Apolo. Sua lenda termina em cinzas."
+    },
+    "act1.delphi.nemean_crossroads": {
+      "es": "El humo se disipa. Tres presagios señalan cómo enfrentar la sombra que emerge de Nemea y el Laberinto.",
+      "en": "The smoke clears. Three omens reveal how to confront the shadow rising from Nemea and the Labyrinth.",
+      "pt": "A fumaça se dissipa. Três presságios apontam como enfrentar a sombra que emerge de Nemeia e do Labirinto."
+    },
+    "act1.delphi.opt_purify_nemea_altar": {
+      "es": "Purificar los santuarios antiguos bajo el consejo de Atenea",
+      "en": "Purify the ancient shrines under Athena's counsel",
+      "pt": "Purificar os santuários antigos sob o conselho de Atena"
+    },
+    "act1.delphi.opt_forge_alliance_hephaestus": {
+      "es": "Restaurar la fragua sagrada de Hefesto para armar a las polis",
+      "en": "Restore Hephaestus' sacred forge to arm the poleis",
+      "pt": "Restaurar a forja sagrada de Hefesto para armar as pólis"
+    },
+    "act1.delphi.opt_tribute_aegean_tides": {
+      "es": "Ofrendar los trofeos de guerra a las mareas de Poseidón",
+      "en": "Offer war trophies to Poseidon's Aegean tides",
+      "pt": "Oferecer os troféus de guerra às marés de Posídon"
+    },
+    "act1.delphi.opt_heracles_vow_of_restraint": {
+      "es": "[Heracles] Contener la ira heredada y honrar el pacto ante Hera y Zeus",
+      "en": "[Heracles] Restrain inherited wrath and honor the pact before Hera and Zeus",
+      "pt": "[Héracles] Conter a ira herdada e honrar o pacto diante de Hera e Zeus"
+    },
+    "act1.delphi.march_to_labyrinth": {
+      "es": "Los hilos del Acto I quedan tejidos. Más allá de las costas aguarda el rugido del Laberinto.",
+      "en": "The threads of Act I are woven. Beyond the coast awaits the roar of the Labyrinth.",
+      "pt": "Os fios do Ato I estão tecidos. Além da costa aguarda o rugido do Labirinto."
+    }
+  }
+}
