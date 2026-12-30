@@ -1,0 +1,87 @@
+name: Olympus Reborn CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-and-schemas:
+    name: Backend Typecheck, Build, Unit & Integration Tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: olympus
+          POSTGRES_PASSWORD: olympus_dev_pass
+          POSTGRES_DB: olympus_reborn
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U olympus -d olympus_reborn"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck & Build
+        run: npm run typecheck && npm run build
+
+      - name: Validate JSON Schemas & Catalogs
+        run: npm run validate:schemas
+
+      - name: Run SQL Migrations
+        env:
+          DATABASE_URL: postgresql://olympus:olympus_dev_pass@localhost:5432/olympus_reborn
+        run: npm run db:migrate
+
+      - name: Run Unit & Real Postgres/Redis Integration Tests
+        env:
+          DATABASE_URL: postgresql://olympus:olympus_dev_pass@localhost:5432/olympus_reborn
+          REDIS_URL: redis://localhost:6379
+          RUN_INTEGRATION_TESTS: "true"
+        run: npm run test
+
+  unity-csharp-parity:
+    name: Unity C# 1:1 Parity Tests (.NET 8)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Run C# Parity & Core Test Suite
+        run: dotnet test client/Tests/OlympusReborn.Tests.csproj --verbosity normal
+
+  docker-build:
+    name: Production Docker Image Build
+    runs-on: ubuntu-latest
+    needs: [backend-and-schemas]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build server production Dockerfile
+        run: docker build -f server/Dockerfile -t olympus-reborn-server:ci .

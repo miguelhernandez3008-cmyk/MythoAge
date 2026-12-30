@@ -1,0 +1,62 @@
+{
+  "version": "1.0.0",
+  "act": 3,
+  "locales": ["es", "en", "pt"],
+  "entries": {
+    "god.zeus": {
+      "es": "Zeus, Rey del Olimpo",
+      "en": "Zeus, King of Olympus",
+      "pt": "Zeus, Rei do Olimpo"
+    },
+    "act3.summit.cronus_echo_fallen": {
+      "es": "El Eco de Cronos se desvanece en polvo dorado sobre la cumbre del Olimpo. Con el telar del destino expuesto, debes decidir el porvenir de dioses y mortales.",
+      "en": "The Echo of Cronus dissolves into golden dust atop Mount Olympus. With the loom of fate laid bare, you must decide the future of gods and mortals.",
+      "pt": "O Eco de Cronos se desfaz em pó dourado sobre o cume do Olimpo. Com o tear do destino exposto, você deve decidir o futuro de deuses e mortais."
+    },
+    "act3.summit.opt_seal_olympus_concord": {
+      "es": "Sellar la Concordia del Olimpo y restaurar el trono del rayo junto a Zeus y Atenea",
+      "en": "Seal the Concord of Olympus and restore the thunder throne beside Zeus and Athena",
+      "pt": "Selar a Concórdia do Olimpo e restaurar o trono do trovão ao lado de Zeus e Atena"
+    },
+    "act3.summit.opt_sever_moiras_loom": {
+      "es": "Cortar el telar de las Moiras y silenciar para siempre el dominio olímpico",
+      "en": "Sever the Moirai's loom and silence Olympian dominion forever",
+      "pt": "Cortar o tear das Moiras e silenciar para sempre o domínio olímpico"
+    },
+    "act3.summit.opt_honor_mortal_covenant": {
+      "es": "Rechazar el trono supremo y honrar los juramentos forjados a lo largo de la Hélade",
+      "en": "Refuse the supreme throne and honor the oaths forged across Hellas",
+      "pt": "Recusar o trono supremo e honrar os juramentos forjados pela Hélade"
+    },
+    "act3.summit.opt_heracles_shoulder_sky": {
+      "es": "[Heracles] Sostener la bóveda celeste para redimir tu linaje sin reclamar divinidad",
+      "en": "[Heracles] Shoulder the celestial vault to redeem your lineage without claiming godhood",
+      "pt": "[Héracles] Sustentar a abóbada celeste para redimir sua linhagem sem reclamar divindade"
+    },
+    "act3.summit.loom_reckoning": {
+      "es": "Cloto mide, Láquesis pesa y Átropos dicta el veredicto final de tu odisea.",
+      "en": "Clotho measures, Lachesis weighs, and Atropos pronounces the final verdict of your odyssey.",
+      "pt": "Cloto mede, Láquesis pesa e Átropos pronuncia o veredicto final de sua odisseia."
+    },
+    "act3.summit.opt_claim_olympian_apotheosis": {
+      "es": "Ascender hacia la inmortalidad del Olimpo",
+      "en": "Ascend to Olympian immortality",
+      "pt": "Ascender à imortalidade do Olimpo"
+    },
+    "act3.summit.opt_break_divine_chains": {
+      "es": "Entregar el destino libre a la humanidad",
+      "en": "Deliver free destiny to humanity",
+      "pt": "Entregar o destino livre à humanidade"
+    },
+    "act3.summit.opt_step_before_the_loom": {
+      "es": "Avanzar hacia el epílogo que tejieron tus decisiones",
+      "en": "Step forward into the epilogue woven by your choices",
+      "pt": "Avançar para o epílogo tecido por suas escolhas"
+    },
+    "act3.summit.final_thread_woven": {
+      "es": "Tu hilo resplandece completo en el tapiz de los siglos. La historia recordará el mito que forjaste.",
+      "en": "Your thread shines complete upon the tapestry of ages. History will remember the myth you forged.",
+      "pt": "Seu fio resplandece completo na tapeçaria dos séculos. A história lembrará o mito que você forjou."
+    }
+  }
+}

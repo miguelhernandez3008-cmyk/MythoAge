@@ -1,0 +1,20 @@
+{
+  "name": "OlympusReborn.Runtime",
+  "rootNamespace": "OlympusReborn.Runtime",
+  "references": [
+    "OlympusReborn.Core",
+    "OlympusReborn.MoirasEngine",
+    "OlympusReborn.Combat",
+    "OlympusReborn.Persistence",
+    "OlympusReborn.Networking"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

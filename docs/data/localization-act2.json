@@ -1,0 +1,72 @@
+{
+  "version": "1.0.0",
+  "act": 2,
+  "locales": ["es", "en", "pt"],
+  "entries": {
+    "npc.ariadne_weaver": {
+      "es": "Ariadna, Guardiana del Hilo",
+      "en": "Ariadne, Keeper of the Thread",
+      "pt": "Ariadne, Guardiã do Fio"
+    },
+    "npc.circe_envoy": {
+      "es": "Emisaria de Eea",
+      "en": "Envoy of Aeaea",
+      "pt": "Emissária de Eia"
+    },
+    "act2.labyrinth.heart_dilemma": {
+      "es": "En el corazón del Laberinto de Cnosos, el eco de Poseidón sacude las columnas mientras el oráculo cautivo aguarda tu sentencia.",
+      "en": "At the heart of Knossos' Labyrinth, Poseidon's echo shakes the pillars while the captive oracle awaits your judgment.",
+      "pt": "No coração do Labirinto de Cnossos, o eco de Posídon sacode as colunas enquanto o oráculo cativo aguarda sua sentença."
+    },
+    "act2.labyrinth.opt_spare_labyrinth_oracle": {
+      "es": "Liberar al oráculo del Laberinto bajo la sabiduría de Atenea",
+      "en": "Free the Labyrinth oracle under Athena's wisdom",
+      "pt": "Libertar o oráculo do Labirinto sob a sabedoria de Atena"
+    },
+    "act2.labyrinth.opt_claim_abyssal_trident_oath": {
+      "es": "Sellar el tributo del tridente para apaciguar los mares de Poseidón",
+      "en": "Seal the trident tribute to appease Poseidon's seas",
+      "pt": "Selar o tributo do tridente para apaziguar os mares de Posídon"
+    },
+    "act2.labyrinth.opt_consecrate_labyrinth_blood": {
+      "es": "Consagrar los despojos de la bestia al rito de sangre de Ares",
+      "en": "Consecrate the beast's spoils to Ares' blood rite",
+      "pt": "Consagrar os despojos da besta ao rito de sangue de Ares"
+    },
+    "act2.labyrinth.opt_odysseus_reconcile_seas": {
+      "es": "[Odiseo] Trazar un pacto ingenioso que reconcilie a Atenea, Poseidón y Hermes",
+      "en": "[Odysseus] Craft a cunning pact reconciling Athena, Poseidon, and Hermes",
+      "pt": "[Odisseu] Traçar um pacto astuto que reconcilie Atena, Posídon e Hermes"
+    },
+    "act2.aegean.strait_crossing": {
+      "es": "El estrecho de Escila ruge ante las naves de la Hélade. ¿Qué estandarte alzarás antes de ascender al Monte Olimpo?",
+      "en": "Scylla's strait roars before the ships of Hellas. Which banner will you raise before ascending Mount Olympus?",
+      "pt": "O estreito de Cila ruge diante das naus da Hélade. Qual estandarte erguerá antes de ascender ao Monte Olimpo?"
+    },
+    "act2.aegean.opt_kindle_hephaestus_beacons": {
+      "es": "Encender las fraguas costeras en honor a Hefesto y Deméter",
+      "en": "Kindle the coastal forges in honor of Hephaestus and Demeter",
+      "pt": "Acender as forjas costeiras em honra a Hefesto e Deméter"
+    },
+    "act2.aegean.opt_invoke_twin_archers": {
+      "es": "Consagrar la travesía a la luz de Apolo y la caza de Artemisa",
+      "en": "Consecrate the crossing to Apollo's light and Artemis' hunt",
+      "pt": "Consagrar a travessia à luz de Apolo e à caça de Ártemis"
+    },
+    "act2.aegean.opt_shatter_olympian_shrines": {
+      "es": "Derribar los santuarios olímpicos del estrecho y marchar sin amos",
+      "en": "Topple the Olympian shrines of the strait and march without masters",
+      "pt": "Derrubar os santuários olímpicos do estreito e marchar sem mestres"
+    },
+    "act2.aegean.opt_achilles_shield_fleet": {
+      "es": "[Aquiles] Cubrir la retaguardia de la flota con tu propio escudo",
+      "en": "[Achilles] Shield the fleet's rearguard with your own buckler",
+      "pt": "[Aquiles] Proteger a retaguarda da frota com seu próprio escudo"
+    },
+    "act2.aegean.ascent_to_olympus": {
+      "es": "Las aguas del Egeo se abren. Al horizonte arden las nubes del Olimpo, donde el Eco de Cronos aguarda.",
+      "en": "The Aegean waters part. On the horizon burn the clouds of Olympus, where the Echo of Cronus awaits.",
+      "pt": "As águas do Egeu se abrem. No horizonte ardem as nuvens do Olimpo, onde o Eco de Cronos aguarda."
+    }
+  }
+}

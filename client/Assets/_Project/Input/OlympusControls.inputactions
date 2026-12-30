@@ -1,0 +1,54 @@
+{
+  "name": "OlympusControls",
+  "maps": [
+    {
+      "name": "Gameplay",
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "actions": [
+        { "name": "Move", "type": "Value", "expectedControlType": "Vector2" },
+        { "name": "Look", "type": "Value", "expectedControlType": "Vector2" },
+        { "name": "LightAttack", "type": "Button" },
+        { "name": "HeavyAttack", "type": "Button" },
+        { "name": "Dodge", "type": "Button" },
+        { "name": "LockOn", "type": "Button" },
+        { "name": "Ability1", "type": "Button" },
+        { "name": "Ability2", "type": "Button" },
+        { "name": "Ability3", "type": "Button" },
+        { "name": "Ability4", "type": "Button" },
+        { "name": "InteractOrRevive", "type": "Button" },
+        { "name": "Pause", "type": "Button" }
+      ],
+      "bindings": [
+        { "name": "WASD", "path": "2DVector", "action": "Move", "isComposite": true },
+        { "name": "up", "path": "<Keyboard>/w", "action": "Move", "isPartOfComposite": true },
+        { "name": "down", "path": "<Keyboard>/s", "action": "Move", "isPartOfComposite": true },
+        { "name": "left", "path": "<Keyboard>/a", "action": "Move", "isPartOfComposite": true },
+        { "name": "right", "path": "<Keyboard>/d", "action": "Move", "isPartOfComposite": true },
+        { "path": "<Gamepad>/leftStick", "action": "Move" },
+        { "path": "<Pointer>/delta", "action": "Look" },
+        { "path": "<Gamepad>/rightStick", "action": "Look" },
+        { "path": "<Mouse>/leftButton", "action": "LightAttack" },
+        { "path": "<Gamepad>/buttonWest", "action": "LightAttack" },
+        { "path": "<Mouse>/rightButton", "action": "HeavyAttack" },
+        { "path": "<Gamepad>/buttonNorth", "action": "HeavyAttack" },
+        { "path": "<Keyboard>/space", "action": "Dodge" },
+        { "path": "<Gamepad>/buttonEast", "action": "Dodge" },
+        { "path": "<Keyboard>/tab", "action": "LockOn" },
+        { "path": "<Gamepad>/rightStickPress", "action": "LockOn" },
+        { "path": "<Keyboard>/1", "action": "Ability1" },
+        { "path": "<Keyboard>/2", "action": "Ability2" },
+        { "path": "<Keyboard>/3", "action": "Ability3" },
+        { "path": "<Keyboard>/4", "action": "Ability4" },
+        { "path": "<Keyboard>/e", "action": "InteractOrRevive" },
+        { "path": "<Gamepad>/buttonSouth", "action": "InteractOrRevive" },
+        { "path": "<Keyboard>/escape", "action": "Pause" },
+        { "path": "<Gamepad>/start", "action": "Pause" }
+      ]
+    }
+  ],
+  "controlSchemes": [
+    { "name": "KeyboardMouse", "bindingGroup": "KeyboardMouse" },
+    { "name": "Gamepad", "bindingGroup": "Gamepad" },
+    { "name": "TouchMobile", "bindingGroup": "TouchMobile" }
+  ]
+}

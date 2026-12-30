@@ -1,0 +1,108 @@
+{
+  "version": "1.0.0",
+  "treeId": "act3_olympus_summit",
+  "act": 3,
+  "entryNodeId": "node_titan_echo_throne",
+  "nodes": [
+    {
+      "nodeId": "node_titan_echo_throne",
+      "type": "critical_decision",
+      "speakerKey": "god.zeus",
+      "dialogueKey": "act3.summit.cronus_echo_fallen",
+      "options": [
+        {
+          "optionId": "opt_seal_olympus_concord",
+          "textKey": "act3.summit.opt_seal_olympus_concord",
+          "nextNodeId": "node_moiras_loom",
+          "conditions": {
+            "forbiddenFlags": ["betrayed_delphi_sanctuary"]
+          },
+          "consequences": {
+            "setFlags": ["act3_titan_echo_defeated", "olympus_concord_sealed"],
+            "godReputationDelta": { "zeus": 30, "atenea": 25 }
+          }
+        },
+        {
+          "optionId": "opt_sever_moiras_loom",
+          "textKey": "act3.summit.opt_sever_moiras_loom",
+          "nextNodeId": "node_moiras_loom",
+          "consequences": {
+            "setFlags": ["act3_titan_echo_defeated", "severed_moiras_loom"],
+            "godReputationDelta": { "zeus": -25, "hera": -25 }
+          }
+        },
+        {
+          "optionId": "opt_honor_mortal_covenant",
+          "textKey": "act3.summit.opt_honor_mortal_covenant",
+          "nextNodeId": "node_moiras_loom",
+          "consequences": {
+            "setFlags": ["act3_titan_echo_defeated"],
+            "godReputationDelta": { "zeus": 5 }
+          }
+        },
+        {
+          "optionId": "opt_heracles_shoulder_sky",
+          "textKey": "act3.summit.opt_heracles_shoulder_sky",
+          "nextNodeId": "node_moiras_loom",
+          "conditions": {
+            "allowedHeroes": ["heracles"]
+          },
+          "consequences": {
+            "setFlags": [
+              "act3_titan_echo_defeated",
+              "purified_nemean_curse",
+              "refused_hera_vengeance"
+            ],
+            "godReputationDelta": { "zeus": 15, "hera": 15 }
+          }
+        }
+      ]
+    },
+    {
+      "nodeId": "node_moiras_loom",
+      "type": "oracle",
+      "speakerKey": "npc.moiras_chorus",
+      "dialogueKey": "act3.summit.loom_reckoning",
+      "options": [
+        {
+          "optionId": "opt_claim_olympian_apotheosis",
+          "textKey": "act3.summit.opt_claim_olympian_apotheosis",
+          "nextNodeId": "node_act3_epilogue",
+          "conditions": {
+            "requiredFlags": ["olympus_concord_sealed"],
+            "forbiddenFlags": ["betrayed_delphi_sanctuary"]
+          }
+        },
+        {
+          "optionId": "opt_break_divine_chains",
+          "textKey": "act3.summit.opt_break_divine_chains",
+          "nextNodeId": "node_act3_epilogue",
+          "conditions": {
+            "requiredFlags": ["severed_moiras_loom"]
+          }
+        },
+        {
+          "optionId": "opt_step_before_the_loom",
+          "textKey": "act3.summit.opt_step_before_the_loom",
+          "nextNodeId": "node_act3_epilogue"
+        }
+      ]
+    },
+    {
+      "nodeId": "node_act3_epilogue",
+      "type": "ending",
+      "speakerKey": "npc.moiras_chorus",
+      "dialogueKey": "act3.summit.final_thread_woven",
+      "options": [
+        {
+          "optionId": "opt_seal_v1_destiny",
+          "textKey": "ui.accept_fate",
+          "nextNodeId": null,
+          "consequences": {
+            "setFlags": ["act3_completed"]
+          }
+        }
+      ]
+    }
+  ]
+}

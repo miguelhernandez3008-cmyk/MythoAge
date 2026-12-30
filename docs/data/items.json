@@ -92,6 +92,63 @@
       "rarity": "divino",
       "name": { "es": "Sello Divino de la Égida", "en": "Divine Seal of the Aegis", "pt": "Selo Divino da Égide" },
       "statBonuses": { "DEF": 12, "DIV": 15, "INT": 6 }
+    },
+    {
+      "itemId": "lanza_tridente_marino",
+      "slot": "weapon",
+      "rarity": "raro",
+      "name": { "es": "Tridente del Egeo", "en": "Aegean Trident", "pt": "Tridente do Egeu" },
+      "statBonuses": { "ATK": 14, "AGI": 6, "DIV": 5 }
+    },
+    {
+      "itemId": "escudo_bronce_knossos",
+      "slot": "armor",
+      "rarity": "epico",
+      "name": { "es": "Coraza de Bronce de Cnosos", "en": "Bronze Cuirass of Knossos", "pt": "Couraça de Bronze de Cnossos" },
+      "statBonuses": { "DEF": 18, "ATK": 5 }
+    },
+    {
+      "itemId": "nectar_olimpico",
+      "slot": "consumable",
+      "rarity": "epico",
+      "name": { "es": "Ánfora de Néctar Olímpico", "en": "Amphora of Olympian Nectar", "pt": "Ânfora de Néctar Olímpico" },
+      "statBonuses": {},
+      "healAmount": 420
+    },
+    {
+      "itemId": "brazalete_forja_hefesto",
+      "slot": "relic",
+      "rarity": "epico",
+      "name": { "es": "Brazalete de la Fragua de Hefesto", "en": "Bracer of Hephaestus' Forge", "pt": "Bracelete da Forja de Hefesto" },
+      "statBonuses": { "ATK": 12, "DEF": 10, "DIV": 8 }
+    },
+    {
+      "itemId": "coraza_escama_hidra",
+      "slot": "armor",
+      "rarity": "legendario",
+      "name": { "es": "Armadura de Escamas de Hidra", "en": "Hydra Scale Armor", "pt": "Armadura de Escamas de Hidra" },
+      "statBonuses": { "DEF": 24, "AGI": 8, "DIV": 10 }
+    },
+    {
+      "itemId": "diadema_hechiceria_circe",
+      "slot": "relic",
+      "rarity": "legendario",
+      "name": { "es": "Diadema Arcana de Circe", "en": "Arcane Diadem of Circe", "pt": "Diadema Arcano de Circe" },
+      "statBonuses": { "INT": 22, "DIV": 16, "AGI": 6 }
+    },
+    {
+      "itemId": "armadura_celeste_olimpo",
+      "slot": "armor",
+      "rarity": "divino",
+      "name": { "es": "Panóplia Celeste del Olimpo", "en": "Celestial Panoply of Olympus", "pt": "Panoplia Celeste do Olimpo" },
+      "statBonuses": { "DEF": 32, "ATK": 14, "DIV": 18 }
+    },
+    {
+      "itemId": "corona_eco_titanico",
+      "slot": "relic",
+      "rarity": "divino",
+      "name": { "es": "Corona del Eco Titánico", "en": "Crown of the Titan Echo", "pt": "Coroa do Eco Titânico" },
+      "statBonuses": { "ATK": 18, "DEF": 18, "INT": 18, "DIV": 24 }
     }
   ]
 }

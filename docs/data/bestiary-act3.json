@@ -1,0 +1,138 @@
+{
+  "version": "1.0.0",
+  "act": 3,
+  "enemies": [
+    {
+      "enemyId": "centinela_tartaro",
+      "rank": "minion",
+      "name": { "es": "Centinela del Tártaro", "en": "Tartarus Sentinel", "pt": "Sentinela do Tártaro" },
+      "level": 35,
+      "hp": 2650,
+      "stats": { "ATK": 76, "DEF": 68, "AGI": 42, "INT": 32, "DIV": 50 },
+      "xpReward": 760,
+      "drops": [{ "itemId": "nectar_olimpico", "chance": 0.30 }]
+    },
+    {
+      "enemyId": "erinia_vengadora",
+      "rank": "elite",
+      "name": { "es": "Erinia de la Ira", "en": "Fury of Vengeance", "pt": "Erínia da Ira" },
+      "level": 39,
+      "hp": 3900,
+      "stats": { "ATK": 88, "DEF": 58, "AGI": 74, "INT": 56, "DIV": 68 },
+      "xpReward": 1150,
+      "drops": [
+        { "itemId": "diadema_hechiceria_circe", "chance": 0.14 },
+        { "itemId": "nectar_olimpico", "chance": 0.40 }
+      ]
+    },
+    {
+      "enemyId": "gigante_encelado_eco",
+      "rank": "elite",
+      "name": { "es": "Eco de Encélado", "en": "Echo of Enceladus", "pt": "Eco de Encélado" },
+      "level": 43,
+      "hp": 5200,
+      "stats": { "ATK": 102, "DEF": 86, "AGI": 36, "INT": 44, "DIV": 78 },
+      "xpReward": 1520,
+      "drops": [{ "itemId": "coraza_escama_hidra", "chance": 0.18 }]
+    }
+  ],
+  "bosses": [
+    {
+      "bossId": "cerbero_guardian_estigia",
+      "name": { "es": "Cerbero, Guardián de la Estigia", "en": "Cerberus, Warden of the Styx", "pt": "Cérbero, Guardião do Estige" },
+      "level": 44,
+      "hp": 13500,
+      "stats": { "ATK": 108, "DEF": 84, "AGI": 64, "INT": 48, "DIV": 82 },
+      "xpReward": 5200,
+      "guaranteedDropItemId": "armadura_celeste_olimpo",
+      "phases": [
+        {
+          "phaseNumber": 1,
+          "hpThresholdPercent": 100,
+          "attackMultiplier": 1.0,
+          "defenseMultiplier": 1.05,
+          "patterns": ["triple_fang_combo", "stygian_flame_cone"],
+          "arenaHazard": null
+        },
+        {
+          "phaseNumber": 2,
+          "hpThresholdPercent": 55,
+          "attackMultiplier": 1.3,
+          "defenseMultiplier": 1.1,
+          "patterns": ["underworld_howl_shockwave", "stygian_flame_cone", "chained_leap_slam"],
+          "arenaHazard": "stygian_soul_geysers"
+        },
+        {
+          "phaseNumber": 3,
+          "hpThresholdPercent": 20,
+          "attackMultiplier": 1.55,
+          "defenseMultiplier": 0.9,
+          "patterns": ["triple_inferno_spiral", "relentless_maul", "gate_collapse"],
+          "arenaHazard": "burning_styx_perimeter"
+        }
+      ]
+    },
+    {
+      "bossId": "tifon_tormenta_primordial",
+      "name": { "es": "Tifón, Tormenta Primordial", "en": "Typhon, Primordial Storm", "pt": "Tifão, Tempestade Primordial" },
+      "level": 47,
+      "hp": 16800,
+      "stats": { "ATK": 122, "DEF": 92, "AGI": 68, "INT": 76, "DIV": 104 },
+      "xpReward": 6800,
+      "guaranteedDropItemId": "nectar_olimpico",
+      "phases": [
+        {
+          "phaseNumber": 1,
+          "hpThresholdPercent": 100,
+          "attackMultiplier": 1.0,
+          "defenseMultiplier": 1.0,
+          "patterns": ["cyclone_wing_gust", "magma_boulder_barrage"],
+          "arenaHazard": "olympus_slope_lightning"
+        },
+        {
+          "phaseNumber": 2,
+          "hpThresholdPercent": 50,
+          "attackMultiplier": 1.35,
+          "defenseMultiplier": 1.1,
+          "patterns": ["hundred_serpent_tempest", "magma_boulder_barrage", "sky_rend_beam"],
+          "arenaHazard": "shattered_cloud_platforms"
+        }
+      ]
+    },
+    {
+      "bossId": "eco_de_cronos",
+      "name": { "es": "El Eco de Cronos, Titán del Tiempo", "en": "The Echo of Cronus, Titan of Time", "pt": "O Eco de Cronos, Titã do Tempo" },
+      "level": 50,
+      "hp": 22000,
+      "stats": { "ATK": 138, "DEF": 108, "AGI": 80, "INT": 115, "DIV": 130 },
+      "xpReward": 10000,
+      "guaranteedDropItemId": "corona_eco_titanico",
+      "phases": [
+        {
+          "phaseNumber": 1,
+          "hpThresholdPercent": 100,
+          "attackMultiplier": 1.0,
+          "defenseMultiplier": 1.15,
+          "patterns": ["adamantine_scythe_arc", "chrono_dilation_field"],
+          "arenaHazard": "floating_olympian_shards"
+        },
+        {
+          "phaseNumber": 2,
+          "hpThresholdPercent": 60,
+          "attackMultiplier": 1.3,
+          "defenseMultiplier": 1.1,
+          "patterns": ["time_rewind_slash", "titan_gravity_well", "adamantine_scythe_arc"],
+          "arenaHazard": "temporal_rift_zones"
+        },
+        {
+          "phaseNumber": 3,
+          "hpThresholdPercent": 25,
+          "attackMultiplier": 1.6,
+          "defenseMultiplier": 0.95,
+          "patterns": ["epoch_shatter_nova", "phantom_titan_clones", "moiras_thread_sever"],
+          "arenaHazard": "collapsing_throne_of_olympus"
+        }
+      ]
+    }
+  ]
+}

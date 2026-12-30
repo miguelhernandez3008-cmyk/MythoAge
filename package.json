@@ -15,7 +15,9 @@
     "build": "npm --workspace=server run build",
     "test": "npm --workspace=server run test && npm --workspace=tools run validate",
     "validate:schemas": "npm --workspace=tools run validate",
-    "typecheck": "npm --workspace=server run typecheck"
+    "typecheck": "npm --workspace=server run typecheck",
+    "db:migrate": "npm --workspace=server run db:migrate",
+    "gdpr:purge": "npm --workspace=server run gdpr:purge"
   },
   "engines": {
     "node": ">=20.0.0"

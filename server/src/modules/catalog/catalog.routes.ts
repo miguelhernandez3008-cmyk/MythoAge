@@ -31,12 +31,32 @@ catalogRouter.get('/bestiary', (_req, res) => {
   res.json(readCatalog('bestiary-act1.json'));
 });
 
+catalogRouter.get('/bestiary/act1', (_req, res) => {
+  res.json(readCatalog('bestiary-act1.json'));
+});
+
+catalogRouter.get('/bestiary/act2', (_req, res) => {
+  res.json(readCatalog('bestiary-act2.json'));
+});
+
+catalogRouter.get('/bestiary/act3', (_req, res) => {
+  res.json(readCatalog('bestiary-act3.json'));
+});
+
 catalogRouter.get('/endings', (_req, res) => {
   res.json(readCatalog('endings.json'));
 });
 
 catalogRouter.get('/localization/act1', (_req, res) => {
   res.json(readCatalog('localization-act1.json'));
+});
+
+catalogRouter.get('/localization/act2', (_req, res) => {
+  res.json(readCatalog('localization-act2.json'));
+});
+
+catalogRouter.get('/localization/act3', (_req, res) => {
+  res.json(readCatalog('localization-act3.json'));
 });
 
 catalogRouter.get('/store', (_req, res) => {

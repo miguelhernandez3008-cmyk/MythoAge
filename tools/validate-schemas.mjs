@@ -121,21 +121,28 @@ if (itemsData) {
   }
 }
 
-const bestiaryData = loadJson(join(dataDir, 'bestiary-act1.json'));
-if (bestiaryData) {
+const bestiaryFiles = ['bestiary-act1.json', 'bestiary-act2.json', 'bestiary-act3.json'];
+let totalBosses = 0;
+let totalEnemies = 0;
+for (const bestiaryFile of bestiaryFiles) {
+  const bestiaryData = loadJson(join(dataDir, bestiaryFile));
+  if (!bestiaryData) continue;
+
   for (const enemy of bestiaryData.enemies ?? []) {
+    totalEnemies++;
     for (const drop of enemy.drops ?? []) {
       if (!validItemIds.has(drop.itemId)) {
-        errors.push(`bestiary-act1.json: enemigo "${enemy.enemyId}" referencia drop inexistente "${drop.itemId}".`);
+        errors.push(`${bestiaryFile}: enemigo "${enemy.enemyId}" referencia drop inexistente "${drop.itemId}".`);
       }
     }
   }
   for (const boss of bestiaryData.bosses ?? []) {
+    totalBosses++;
     if (!validItemIds.has(boss.guaranteedDropItemId)) {
-      errors.push(`bestiary-act1.json: jefe "${boss.bossId}" referencia drop inexistente "${boss.guaranteedDropItemId}".`);
+      errors.push(`${bestiaryFile}: jefe "${boss.bossId}" referencia drop inexistente "${boss.guaranteedDropItemId}".`);
     }
     if (!Array.isArray(boss.phases) || boss.phases.length < 2) {
-      errors.push(`bestiary-act1.json: jefe "${boss.bossId}" debe tener al menos 2 fases.`);
+      errors.push(`${bestiaryFile}: jefe "${boss.bossId}" debe tener al menos 2 fases.`);
     }
   }
 }
@@ -161,14 +168,19 @@ if (endingsData) {
   }
 }
 
-// 7. Cargar tabla de localización Acto I (ES/EN/PT)
-const localizationData = loadJson(join(dataDir, 'localization-act1.json'));
-const localizationEntries = localizationData?.entries ?? {};
+// 7. Cargar tablas de localización Actos I-III (ES/EN/PT)
+const localizationEntries = {};
+for (const locFile of ['localization-act1.json', 'localization-act2.json', 'localization-act3.json']) {
+  const locData = loadJson(join(dataDir, locFile));
+  if (locData?.entries) {
+    Object.assign(localizationEntries, locData.entries);
+  }
+}
 
 function requireLocalizedKey(file, key) {
   const entry = localizationEntries[key];
   if (!entry) {
-    errors.push(`${file}: clave de localización faltante "${key}" en localization-act1.json.`);
+    errors.push(`${file}: clave de localización faltante "${key}" en localization-act1..3.json.`);
     return;
   }
   for (const lang of ['es', 'en', 'pt']) {
@@ -303,5 +315,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `✅ Validación exitosa: ${validHeroIds.size} héroes, ${validGodIds.size} dioses, ${validEndingIds.size} finales v1.0, ${validItemIds.size} ítems, ${validProductIds.size} productos IAP y ${moirasFiles.length} árboles Moiras verificados.`
+  `✅ Validación exitosa: ${validHeroIds.size} héroes, ${validGodIds.size} dioses, ${validEndingIds.size} finales v1.0, ${validItemIds.size} ítems, ${totalEnemies} enemigos, ${totalBosses} jefes (Actos I-III), ${validProductIds.size} productos IAP y ${moirasFiles.length} árboles Moiras verificados.`
 );

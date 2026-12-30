@@ -1,0 +1,125 @@
+{
+  "version": "1.0.0",
+  "treeId": "act2_aegean_labyrinth",
+  "act": 2,
+  "entryNodeId": "node_labyrinth_heart",
+  "nodes": [
+    {
+      "nodeId": "node_labyrinth_heart",
+      "type": "critical_decision",
+      "speakerKey": "npc.ariadne_weaver",
+      "dialogueKey": "act2.labyrinth.heart_dilemma",
+      "options": [
+        {
+          "optionId": "opt_spare_labyrinth_oracle",
+          "textKey": "act2.labyrinth.opt_spare_labyrinth_oracle",
+          "nextNodeId": "node_aegean_strait",
+          "conditions": {
+            "forbiddenLockedRoutes": ["route_council_of_athena"]
+          },
+          "consequences": {
+            "setFlags": ["spared_labyrinth_oracle"],
+            "godReputationDelta": { "atenea": 15, "zeus": 10 }
+          }
+        },
+        {
+          "optionId": "opt_claim_abyssal_trident_oath",
+          "textKey": "act2.labyrinth.opt_claim_abyssal_trident_oath",
+          "nextNodeId": "node_aegean_strait",
+          "consequences": {
+            "setFlags": ["appeased_poseidon_tribute"],
+            "godReputationDelta": { "poseidon": 25, "atenea": -5 }
+          }
+        },
+        {
+          "optionId": "opt_consecrate_labyrinth_blood",
+          "textKey": "act2.labyrinth.opt_consecrate_labyrinth_blood",
+          "nextNodeId": "node_aegean_strait",
+          "conditions": {
+            "forbiddenLockedRoutes": ["route_blood_of_ares"]
+          },
+          "consequences": {
+            "setFlags": ["claimed_nemean_blood_rite"],
+            "lockRoutes": ["route_council_of_athena"],
+            "godReputationDelta": { "ares": 20, "zeus": -10 }
+          }
+        },
+        {
+          "optionId": "opt_odysseus_reconcile_seas",
+          "textKey": "act2.labyrinth.opt_odysseus_reconcile_seas",
+          "nextNodeId": "node_aegean_strait",
+          "conditions": {
+            "allowedHeroes": ["odiseo"]
+          },
+          "consequences": {
+            "setFlags": ["outwitted_delphi_riddle"],
+            "godReputationDelta": { "atenea": 15, "poseidon": 15, "hermes": 15 }
+          }
+        }
+      ]
+    },
+    {
+      "nodeId": "node_aegean_strait",
+      "type": "critical_decision",
+      "speakerKey": "npc.circe_envoy",
+      "dialogueKey": "act2.aegean.strait_crossing",
+      "options": [
+        {
+          "optionId": "opt_kindle_hephaestus_beacons",
+          "textKey": "act2.aegean.opt_kindle_hephaestus_beacons",
+          "nextNodeId": "node_act2_climax",
+          "consequences": {
+            "setFlags": ["restored_sacred_forge"],
+            "godReputationDelta": { "hefesto": 25, "demeter": 20 }
+          }
+        },
+        {
+          "optionId": "opt_invoke_twin_archers",
+          "textKey": "act2.aegean.opt_invoke_twin_archers",
+          "nextNodeId": "node_act2_climax",
+          "consequences": {
+            "setFlags": ["protected_pythia_sanctum"],
+            "godReputationDelta": { "apolo": 20, "artemisa": 20 }
+          }
+        },
+        {
+          "optionId": "opt_shatter_olympian_shrines",
+          "textKey": "act2.aegean.opt_shatter_olympian_shrines",
+          "nextNodeId": "node_act2_climax",
+          "consequences": {
+            "setFlags": ["defied_olympus_early"],
+            "godReputationDelta": { "zeus": -20, "hera": -25 }
+          }
+        },
+        {
+          "optionId": "opt_achilles_shield_fleet",
+          "textKey": "act2.aegean.opt_achilles_shield_fleet",
+          "nextNodeId": "node_act2_climax",
+          "conditions": {
+            "allowedHeroes": ["aquiles"]
+          },
+          "consequences": {
+            "setFlags": ["saved_delphi_vanguard"],
+            "godReputationDelta": { "apolo": 15, "poseidon": 5 }
+          }
+        }
+      ]
+    },
+    {
+      "nodeId": "node_act2_climax",
+      "type": "dialogue",
+      "speakerKey": "npc.ariadne_weaver",
+      "dialogueKey": "act2.aegean.ascent_to_olympus",
+      "options": [
+        {
+          "optionId": "opt_finish_act2",
+          "textKey": "ui.continue",
+          "nextNodeId": null,
+          "consequences": {
+            "setFlags": ["act2_completed"]
+          }
+        }
+      ]
+    }
+  ]
+}
