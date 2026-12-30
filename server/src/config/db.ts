@@ -18,15 +18,16 @@ export const pgPool = new Pool({
 });
 
 const useRedisTls = env.redisUrl.startsWith('rediss://');
+const isRedisConfigured = Boolean(process.env.REDIS_URL) || env.nodeEnv !== 'production';
 
 export const redisClient = createClient({
   url: env.redisUrl,
   socket: {
-    connectTimeout: isLocalUrl(env.redisUrl) ? 2000 : 5000,
+    connectTimeout: isLocalUrl(env.redisUrl) ? 1500 : 4000,
     ...(useRedisTls ? { tls: true } : {}),
     reconnectStrategy:
-      env.nodeEnv === 'production'
-        ? (retries: number) => Math.min(retries * 200, 3000)
+      env.nodeEnv === 'production' && isRedisConfigured
+        ? (retries: number) => (retries >= 2 ? false : Math.min((retries + 1) * 200, 1000))
         : false
   }
 });
@@ -51,14 +52,16 @@ export async function checkInfraHealth(): Promise<InfraHealth> {
     postgres = 'down';
   }
 
-  try {
-    if (!redisClient.isOpen) {
-      await redisClient.connect();
+  if (isRedisConfigured) {
+    try {
+      if (!redisClient.isOpen) {
+        await redisClient.connect();
+      }
+      const pong = await redisClient.ping();
+      redis = pong === 'PONG' ? 'up' : 'down';
+    } catch {
+      redis = 'down';
     }
-    const pong = await redisClient.ping();
-    redis = pong === 'PONG' ? 'up' : 'down';
-  } catch {
-    redis = 'down';
   }
 
   return { postgres, redis };
