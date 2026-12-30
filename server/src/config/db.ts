@@ -38,12 +38,12 @@ redisClient.on('error', () => {
 
 export interface InfraHealth {
   postgres: 'up' | 'down';
-  redis: 'up' | 'down';
+  redis: 'up' | 'down' | 'not_configured';
 }
 
 export async function checkInfraHealth(): Promise<InfraHealth> {
   let postgres: 'up' | 'down' = 'down';
-  let redis: 'up' | 'down' = 'down';
+  let redis: 'up' | 'down' | 'not_configured' = isRedisConfigured ? 'down' : 'not_configured';
 
   try {
     await pgPool.query('SELECT 1');

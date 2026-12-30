@@ -129,7 +129,7 @@ export function createApp(options: AppOptions = {}) {
 
   app.get('/health', async (_req, res) => {
     const infra = await healthChecker();
-    const healthy = infra.postgres === 'up' && infra.redis === 'up';
+    const healthy = infra.postgres === 'up' && infra.redis !== 'down';
     res.status(healthy ? 200 : 503).json({
       service: 'olympus-reborn-server',
       status: healthy ? 'ok' : 'degraded',
