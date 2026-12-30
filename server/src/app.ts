@@ -111,6 +111,22 @@ export function createApp(options: AppOptions = {}) {
   app.use(cors({ origin: env.corsOrigins }));
   app.use(express.json({ limit: '1mb' }));
 
+  app.get('/', (_req, res) => {
+    res.json({
+      service: 'olympus-reborn-server',
+      status: 'online',
+      version: '1.0.0',
+      endpoints: [
+        '/health',
+        '/api/v1/catalog/heroes',
+        '/api/v1/catalog/olympians',
+        '/api/v1/moiras/trees',
+        '/api/v1/billing/products',
+        '/api/v1/factions/standings'
+      ]
+    });
+  });
+
   app.get('/health', async (_req, res) => {
     const infra = await healthChecker();
     const healthy = infra.postgres === 'up' && infra.redis === 'up';
