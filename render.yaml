@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: olympus-reborn-api
+    runtime: docker
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: .
+    plan: free
+    region: oregon
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: RUN_MIGRATIONS_ON_START
+        value: "true"
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: AUTH_RATE_LIMIT_WINDOW_MS
+        value: "60000"
+      - key: AUTH_RATE_LIMIT_MAX
+        value: "20"
+      - key: GDPR_RETENTION_DAYS
+        value: "30"
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: GOOGLE_PLAY_PACKAGE_NAME
+        value: com.mythoage.olympusreborn
+      - key: GOOGLE_PLAY_WEBHOOK_SECRET
+        generateValue: true
+      - key: APPLE_BUNDLE_ID
+        value: com.mythoage.olympusreborn
+      - key: APPLE_STOREKIT_SECRET
+        generateValue: true
+      - key: STEAM_APP_ID
+        value: "2890450"
+      - key: STEAM_WEB_API_KEY
+        generateValue: true

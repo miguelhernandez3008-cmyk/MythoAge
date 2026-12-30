@@ -2,21 +2,37 @@ import { Pool } from 'pg';
 import { createClient } from 'redis';
 import { env } from './env.js';
 
+function isLocalUrl(url: string): boolean {
+  return url.includes('localhost') || url.includes('127.0.0.1');
+}
+
+const usePgSsl =
+  env.databaseUrl.includes('sslmode=require') ||
+  env.databaseUrl.includes('sslmode=verify-full') ||
+  (env.nodeEnv === 'production' && !isLocalUrl(env.databaseUrl));
+
 export const pgPool = new Pool({
   connectionString: env.databaseUrl,
-  connectionTimeoutMillis: 2000
+  connectionTimeoutMillis: isLocalUrl(env.databaseUrl) ? 2000 : 10_000,
+  ...(usePgSsl ? { ssl: { rejectUnauthorized: false } } : {})
 });
+
+const useRedisTls = env.redisUrl.startsWith('rediss://');
 
 export const redisClient = createClient({
   url: env.redisUrl,
   socket: {
-    connectTimeout: 2000,
-    reconnectStrategy: false
+    connectTimeout: isLocalUrl(env.redisUrl) ? 2000 : 5000,
+    ...(useRedisTls ? { tls: true } : {}),
+    reconnectStrategy:
+      env.nodeEnv === 'production'
+        ? (retries: number) => Math.min(retries * 200, 3000)
+        : false
   }
 });
 
 redisClient.on('error', () => {
-  // Evita crash no controlado cuando Redis no está levantado localmente
+  // Evita crash no controlado cuando Redis no está levantado localmente o reconecta
 });
 
 export interface InfraHealth {
