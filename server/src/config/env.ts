@@ -1,6 +1,8 @@
 import dotenv from 'dotenv';
 import { resolve } from 'node:path';
 
+// Cargar .env.local (p. ej. Neon CLI) antes que .env sin sobrescribir variables del sistema
+dotenv.config({ path: resolve(import.meta.dirname, '../../../.env.local') });
 dotenv.config({ path: resolve(import.meta.dirname, '../../../.env') });
 
 export const DEV_DEFAULT_ACCESS_SECRET = 'dev_change_me_access_secret_32_chars_min';
