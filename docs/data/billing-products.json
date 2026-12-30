@@ -1,0 +1,94 @@
+{
+  "catalogVersion": "1.0.0",
+  "currency": "USD",
+  "products": [
+    {
+      "productId": "dlc_act4_tartarus_descent",
+      "category": "dlc",
+      "priceCentsUsd": 999,
+      "grantsDlcId": "dlc_act4_tartarus",
+      "grantsAchievementId": "ach_founder_tartarus",
+      "storeSkus": {
+        "google_play": "com.mythoage.olympus.dlc.act4_tartarus",
+        "apple_storekit": "com.mythoage.olympus.dlc.act4_tartarus",
+        "steam": "steam_dlc_301001"
+      },
+      "title": {
+        "es": "Expansión Acto IV: Descenso al Tártaro",
+        "en": "Act IV Expansion: Descent into Tartarus",
+        "pt": "Expansão Ato IV: Descida ao Tártaro"
+      },
+      "description": {
+        "es": "Desbloquea el Acto IV completo, 2 jefes titánicos y 6 finales adicionales.",
+        "en": "Unlocks the full Act IV campaign, 2 Titan bosses, and 6 additional endings.",
+        "pt": "Desbloqueia o Ato IV completo, 2 chefes titânicos e 6 finais adicionais."
+      }
+    },
+    {
+      "productId": "dlc_heroes_olympian_pack",
+      "category": "dlc",
+      "priceCentsUsd": 499,
+      "grantsDlcId": "dlc_cosmetics_olympian_armor",
+      "grantsAchievementId": null,
+      "storeSkus": {
+        "google_play": "com.mythoage.olympus.pack.olympian_armor",
+        "apple_storekit": "com.mythoage.olympus.pack.olympian_armor",
+        "steam": "steam_dlc_301002"
+      },
+      "title": {
+        "es": "Paquete Armaduras del Olimpo",
+        "en": "Armors of Olympus Pack",
+        "pt": "Pacote Armaduras do Olimpo"
+      },
+      "description": {
+        "es": "Aspectos divinos puramente cosméticos para los 6 héroes oficiales.",
+        "en": "Purely cosmetic divine skins for all 6 official heroes.",
+        "pt": "Visuais divinos puramente cosméticos para os 6 heróis oficiais."
+      }
+    },
+    {
+      "productId": "pass_season_01_wrath",
+      "category": "season_pass",
+      "priceCentsUsd": 799,
+      "grantsDlcId": "season_01_premium_track",
+      "grantsAchievementId": "ach_season01_patron",
+      "storeSkus": {
+        "google_play": "com.mythoage.olympus.pass.season01",
+        "apple_storekit": "com.mythoage.olympus.pass.season01",
+        "steam": "steam_pass_302001"
+      },
+      "title": {
+        "es": "Pase Temporada I: La Cólera del Olimpo",
+        "en": "Season I Pass: Wrath of Olympus",
+        "pt": "Passe Temporada I: A Cólera do Olimpo"
+      },
+      "description": {
+        "es": "Desbloquea recompensas cosméticas y emblemas de la Guerra de Facciones.",
+        "en": "Unlocks cosmetic rewards and emblems for the Olympian Faction War.",
+        "pt": "Desbloqueia recompensas cosméticas e emblemas da Guerra de Facções."
+      }
+    },
+    {
+      "productId": "drachma_pouch_small",
+      "category": "currency_pack",
+      "priceCentsUsd": 199,
+      "grantsDlcId": null,
+      "grantsAchievementId": null,
+      "storeSkus": {
+        "google_play": "com.mythoage.olympus.drachma.500",
+        "apple_storekit": "com.mythoage.olympus.drachma.500",
+        "steam": "steam_cur_303001"
+      },
+      "title": {
+        "es": "Bolsa de 500 Dracmas de Oro",
+        "en": "Pouch of 500 Gold Drachmas",
+        "pt": "Bolsa de 500 Dracmas de Ouro"
+      },
+      "description": {
+        "es": "Moneda cosmética para forjar emblemas y capas en el Santuario.",
+        "en": "Cosmetic currency for forging emblems and cloaks at the Sanctuary.",
+        "pt": "Moeda cosmética para forjar emblemas e capas no Santuário."
+      }
+    }
+  ]
+}

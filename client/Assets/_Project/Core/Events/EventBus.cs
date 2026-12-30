@@ -51,6 +51,23 @@ namespace OlympusReborn.Core.Events
         public int TotalGlobalPoints { get; init; }
     }
 
+    public readonly struct BillingPurchaseVerifiedEvent : IGameEvent
+    {
+        public string TransactionId { get; init; }
+        public string ProductId { get; init; }
+        public string Store { get; init; }
+        public string? GrantedDlcId { get; init; }
+        public bool IdempotentReplay { get; init; }
+    }
+
+    public readonly struct ParentalControlsUpdatedEvent : IGameEvent
+    {
+        public bool HasParentalPin { get; init; }
+        public int? MonthlySpendLimitCents { get; init; }
+        public int CurrentMonthSpendCents { get; init; }
+        public int? RemainingMonthCents { get; init; }
+    }
+
     /// <summary>
     /// Bus de eventos tipado para desacoplar UI Toolkit, Combate, Moiras Engine y Sincronización.
     /// </summary>

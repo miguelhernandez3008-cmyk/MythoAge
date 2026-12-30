@@ -25,6 +25,12 @@ export interface EnvConfig {
   corsOrigins: '*' | string[];
   authRateLimitWindowMs: number;
   authRateLimitMax: number;
+  googlePlayPackageName: string;
+  googlePlayWebhookSecret: string;
+  appleBundleId: string;
+  appleStoreKitSecret: string;
+  steamAppId: number;
+  steamWebApiKey: string;
 }
 
 export function validateEnvConfig(config: Pick<EnvConfig, 'nodeEnv' | 'jwtAccessSecret' | 'jwtRefreshSecret'>): void {
@@ -68,7 +74,15 @@ export const env: EnvConfig = {
   jwtRefreshSecret: process.env.JWT_REFRESH_SECRET ?? DEV_DEFAULT_REFRESH_SECRET,
   corsOrigins: parseCorsOrigins(process.env.CORS_ORIGINS),
   authRateLimitWindowMs: Number(process.env.AUTH_RATE_LIMIT_WINDOW_MS ?? 60_000),
-  authRateLimitMax: Number(process.env.AUTH_RATE_LIMIT_MAX ?? 20)
+  authRateLimitMax: Number(process.env.AUTH_RATE_LIMIT_MAX ?? 20),
+  googlePlayPackageName: process.env.GOOGLE_PLAY_PACKAGE_NAME ?? 'com.mythoage.olympusreborn',
+  googlePlayWebhookSecret:
+    process.env.GOOGLE_PLAY_WEBHOOK_SECRET ?? 'dev_google_play_receipt_secret_32_chars',
+  appleBundleId: process.env.APPLE_BUNDLE_ID ?? 'com.mythoage.olympusreborn',
+  appleStoreKitSecret:
+    process.env.APPLE_STOREKIT_SECRET ?? 'dev_apple_storekit2_jws_secret_32_chars',
+  steamAppId: Number(process.env.STEAM_APP_ID ?? 2890450),
+  steamWebApiKey: process.env.STEAM_WEB_API_KEY ?? 'dev_steam_web_api_key_secret_32_chars'
 };
 
 validateEnvConfig(env);

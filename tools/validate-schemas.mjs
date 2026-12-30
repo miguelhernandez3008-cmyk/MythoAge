@@ -21,7 +21,8 @@ for (const schemaFile of [
   'moiras-tree.schema.json',
   'save-sync.schema.json',
   'progression-combat.schema.json',
-  'coop-factions.schema.json'
+  'coop-factions.schema.json',
+  'billing-parental.schema.json'
 ]) {
   loadJson(join(schemasDir, schemaFile));
 }
@@ -262,6 +263,39 @@ for (const file of moirasFiles) {
   }
 }
 
+// 9. Validar catálogo de productos IAP multiplataforma (Google Play, Apple StoreKit 2, Steam)
+const billingProductsData = loadJson(join(dataDir, 'billing-products.json'));
+const validProductIds = new Set();
+const validBillingCategories = new Set(['dlc', 'cosmetic_bundle', 'season_pass', 'currency_pack']);
+if (billingProductsData) {
+  if (!Array.isArray(billingProductsData.products) || billingProductsData.products.length === 0) {
+    errors.push('billing-products.json debe definir al menos 1 producto IAP.');
+  } else {
+    for (const product of billingProductsData.products) {
+      if (validProductIds.has(product.productId)) {
+        errors.push(`billing-products.json: productId duplicado "${product.productId}".`);
+      }
+      validProductIds.add(product.productId);
+      if (!validBillingCategories.has(product.category)) {
+        errors.push(`billing-products.json: categoría inválida "${product.category}" en "${product.productId}".`);
+      }
+      if (typeof product.priceCentsUsd !== 'number' || product.priceCentsUsd <= 0) {
+        errors.push(`billing-products.json: priceCentsUsd inválido en "${product.productId}".`);
+      }
+      for (const store of ['google_play', 'apple_storekit', 'steam']) {
+        if (typeof product.storeSkus?.[store] !== 'string' || product.storeSkus[store].trim().length === 0) {
+          errors.push(`billing-products.json: falta SKU de "${store}" en "${product.productId}".`);
+        }
+      }
+      for (const lang of ['es', 'en', 'pt']) {
+        if (!product.title?.[lang] || !product.description?.[lang]) {
+          errors.push(`billing-products.json: producto "${product.productId}" incompleto en idioma "${lang}".`);
+        }
+      }
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error('❌ Validación de esquemas y datos fallida:');
   for (const err of errors) console.error(`  - ${err}`);
@@ -269,5 +303,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `✅ Validación exitosa: ${validHeroIds.size} héroes, ${validGodIds.size} dioses, ${validEndingIds.size} finales v1.0, ${validItemIds.size} ítems y ${moirasFiles.length} árboles Moiras verificados.`
+  `✅ Validación exitosa: ${validHeroIds.size} héroes, ${validGodIds.size} dioses, ${validEndingIds.size} finales v1.0, ${validItemIds.size} ítems, ${validProductIds.size} productos IAP y ${moirasFiles.length} árboles Moiras verificados.`
 );

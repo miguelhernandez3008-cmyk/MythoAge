@@ -10,6 +10,17 @@ import {
 } from './modules/auth/auth.repository.js';
 import { createAuthRouter } from './modules/auth/auth.routes.js';
 import { AuthService } from './modules/auth/auth.service.js';
+import {
+  PostgresBillingRepository,
+  type IBillingRepository
+} from './modules/billing/billing.repository.js';
+import { createBillingRouter } from './modules/billing/billing.routes.js';
+import { BillingService } from './modules/billing/billing.service.js';
+import type { BillingStore } from './modules/billing/billing.types.js';
+import {
+  createDefaultStoreVerifiers,
+  type IStoreReceiptVerifier
+} from './modules/billing/billing.validators.js';
 import { catalogRouter } from './modules/catalog/catalog.routes.js';
 import {
   PostgresCoopSessionRepository,
@@ -39,6 +50,8 @@ export interface AppOptions {
   factionWarRepository?: IFactionWarRepository;
   coopSessionRepository?: ICoopSessionRepository;
   coopService?: CoopService;
+  billingRepository?: IBillingRepository;
+  billingVerifiers?: Record<BillingStore, IStoreReceiptVerifier>;
   authRateLimit?: AuthRateLimitOptions;
 }
 
@@ -49,6 +62,7 @@ export interface OlympusRuntimeServices {
   moirasService: MoirasService;
   factionService: FactionWarService;
   coopService: CoopService;
+  billingService: BillingService;
 }
 
 export function createApp(options: AppOptions = {}) {
@@ -63,12 +77,25 @@ export function createApp(options: AppOptions = {}) {
     options.coopSessionRepository ??
     (options.playerRepository ? undefined : new PostgresCoopSessionRepository(pgPool));
 
+  const billingRepo = options.billingRepository ?? new PostgresBillingRepository(pgPool);
+  const billingVerifiers =
+    options.billingVerifiers ??
+    createDefaultStoreVerifiers({
+      googlePlayPackageName: env.googlePlayPackageName,
+      googlePlayWebhookSecret: env.googlePlayWebhookSecret,
+      appleBundleId: env.appleBundleId,
+      appleStoreKitSecret: env.appleStoreKitSecret,
+      steamAppId: env.steamAppId,
+      steamWebApiKey: env.steamWebApiKey
+    });
+
   const authService = new AuthService(playerRepo);
   const syncService = new SaveSyncService(saveSyncRepo);
   const moirasService = new MoirasService();
   const factionService = new FactionWarService(factionRepo);
   const coopService =
     options.coopService ?? new CoopService({ sessionRepository: coopSessionRepo });
+  const billingService = new BillingService(billingRepo, saveSyncRepo, billingVerifiers);
 
   app.locals.services = {
     playerRepository: playerRepo,
@@ -76,7 +103,8 @@ export function createApp(options: AppOptions = {}) {
     syncService,
     moirasService,
     factionService,
-    coopService
+    coopService,
+    billingService
   } satisfies OlympusRuntimeServices;
 
   app.use(helmet());
@@ -100,6 +128,7 @@ export function createApp(options: AppOptions = {}) {
   app.use('/api/v1/moiras', createMoirasRouter(moirasService));
   app.use('/api/v1/factions', createFactionsRouter(factionService));
   app.use('/api/v1/coop', createCoopRouter(coopService, playerRepo));
+  app.use('/api/v1/billing', createBillingRouter(billingService));
 
   // Middleware global de manejo de errores JSON (Express 5)
   app.use(

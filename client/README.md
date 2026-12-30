@@ -31,3 +31,4 @@ Este directorio contiene la arquitectura modular en C# lista para abrirse e inte
 - `Networking/` (`OlympusReborn.Networking.asmdef`)
   - `OlympusApiClient` (renovación transparente de JWT) y `SaveSyncCoordinator` (push/pull offline-first, *merge* aditivo local y resolución `KeepServer` / `KeepClient` ante `409 Conflict`).
   - `Coop/` — `CoopModels` (`NgoHeroTickSnapshot` a 60 Hz), `CoopSessionRules` (escalado `1.65x` de jefes, resurrección aliada `CoopReviveTracker` y monitor RTT `< 150 ms`) y `CoopFactionsApiClient` (salas 2P, matchmaking, *handover* NGO y Guerra de Facciones).
+  - `Billing/` — `BillingModels`, `BillingParentalApiClient` (catálogo IAP, verificación unificada de receipts Google Play v6 / Apple StoreKit 2 / Steam, configuración y validación de PIN parental + límite mensual) y `UnityIapPurchaseCoordinator` (puente `IUnityStorePurchaseBridge` con pre-validación parental y confirmación segura post-acreditación).

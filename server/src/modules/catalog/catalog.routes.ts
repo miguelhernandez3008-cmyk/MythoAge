@@ -38,3 +38,7 @@ catalogRouter.get('/endings', (_req, res) => {
 catalogRouter.get('/localization/act1', (_req, res) => {
   res.json(readCatalog('localization-act1.json'));
 });
+
+catalogRouter.get('/store', (_req, res) => {
+  res.json(readCatalog('billing-products.json'));
+});
