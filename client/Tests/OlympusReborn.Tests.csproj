@@ -14,7 +14,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Include="../Assets/_Project/**/*.cs" />
+    <Compile Include="../Assets/_Project/**/*.cs" Exclude="../Assets/_Project/Combat/Controllers/**/*.cs" />
     <Compile Include="./**/*.cs" />
   </ItemGroup>
 </Project>

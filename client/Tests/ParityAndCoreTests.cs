@@ -30,15 +30,15 @@ namespace OlympusReborn.Tests
         public void MoirasCSharp_MatchesTypeScriptParity_AcrossActs1To3_AndResolvesChampionEnding()
         {
             var dataDir = GetDocsDataDir();
-            var prologue = MoirasTreeJsonLoader.LoadTreeFromJson(
+            var prologue = MoirasTreeJsonLoader.ParseTree(
                 File.ReadAllText(Path.Combine(dataDir, "sample-act1-prologue.moiras.json")));
-            var delphi = MoirasTreeJsonLoader.LoadTreeFromJson(
+            var delphi = MoirasTreeJsonLoader.ParseTree(
                 File.ReadAllText(Path.Combine(dataDir, "act1-delphi-trials.moiras.json")));
-            var aegean = MoirasTreeJsonLoader.LoadTreeFromJson(
+            var aegean = MoirasTreeJsonLoader.ParseTree(
                 File.ReadAllText(Path.Combine(dataDir, "act2-aegean-labyrinth.moiras.json")));
-            var olympus = MoirasTreeJsonLoader.LoadTreeFromJson(
+            var olympus = MoirasTreeJsonLoader.ParseTree(
                 File.ReadAllText(Path.Combine(dataDir, "act3-olympus-summit.moiras.json")));
-            var endings = MoirasTreeJsonLoader.LoadEndingsFromJson(
+            var endings = MoirasTreeJsonLoader.ParseEndingsCatalog(
                 File.ReadAllText(Path.Combine(dataDir, "endings.json")));
 
             var state = MoirasEvaluator.CreateInitialState(prologue.EntryNodeId);

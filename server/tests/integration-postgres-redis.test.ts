@@ -72,7 +72,7 @@ describe.skipIf(!shouldRunIntegration)('Integration — PostgreSQL 16 + Redis 7 
 
     // Solicitar eliminación GDPR y ejecutar purga con retención = 0 días
     const gdprReq = await request(app)
-      .post('/api/v1/auth/gdpr/delete-request')
+      .delete('/api/v1/auth/me')
       .set('Authorization', `Bearer ${token}`);
     expect(gdprReq.status).toBe(202);
 
